@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhavishyaa Vignesh (Bhavi): Space, AI and Earth Observation</title>
+<meta name="description" content="Bhavishyaa Vignesh (Bhavi) works on satellite data, AI and autonomous systems: wildfire intelligence, Earth observation and space sustainability. Research on edge computing in low Earth orbit.">
+<meta property="og:title" content="Bhavishyaa Vignesh (Bhavi)">
+<meta property="og:description" content="Turning satellite data into intelligence. Turning ideas into systems.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231B1B19'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' text-anchor='middle' fill='%23F5F1E8'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
+<style>
+:root{
+  --paper:#F5F1E8;--ink:#1B1B19;--stone:#C9C2B6;
+  --wine:#722F37;--moss:#77785E;--sienna:#A65C43;
+  --muted:#5d5b55;--faint:#8c877c;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --gut:clamp(20px,3.6vw,52px);
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box}
+html{background:var(--paper);scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+::selection{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:1px solid var(--wine);outline-offset:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--ink);color:var(--paper);padding:8px 12px;z-index:99}
+p{margin:0}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;margin:0;line-height:1;letter-spacing:-.015em}
+em{font-style:italic}
+.mono{font-family:var(--mono);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase}
+.muted{color:var(--muted)}
+.faint{color:var(--faint)}
+.wrap{padding-inline:var(--gut);max-width:1640px;margin-inline:auto}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px)}
+.rule{border:0;border-top:1px solid var(--stone);margin:0}
+.dark{background:var(--ink);color:var(--paper)}
+.dark .muted{color:#b5afa3}
+.dark .faint{color:#8f897d}
+.dark .rule{border-color:#3a3a36}
+
+/* ---------- nav: a simple running head ---------- */
+.top{position:fixed;top:0;left:0;right:0;z-index:50;display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;padding:18px var(--gut);background:var(--paper);border-bottom:1px solid transparent;transition:border-color .5s,background .5s,color .5s}
+.top.scrolled{border-color:var(--stone)}
+.top.onDark{background:var(--ink);color:var(--paper);border-color:#3a3a36}
+.top .home{font-family:var(--serif);font-size:1.25rem;text-decoration:none;white-space:nowrap}
+.top .home i{color:var(--sienna)}
+.top ol{display:flex;justify-content:center;gap:clamp(14px,2.2vw,34px);list-style:none;margin:0;padding:0}
+.top ol a{text-decoration:none;font-family:var(--mono);font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;padding-bottom:3px;border-bottom:1px solid transparent;transition:border-color .4s,color .4s}
+.top ol a span{color:var(--faint);margin-right:6px}
+.top ol a:hover,.top ol a[aria-current="page"]{border-color:currentColor}
+.top ol a[aria-current="page"]{color:var(--wine)}
+.top.onDark ol a[aria-current="page"]{color:var(--sienna)}
+.top .burger{display:none;background:none;border:0;border-bottom:1px solid currentColor;padding:0 0 2px;color:inherit;font-family:var(--mono);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;cursor:pointer}
+@media(max-width:860px){
+  .top{grid-template-columns:1fr auto}
+  .top .burger{display:block}
+  .top ol{position:fixed;inset:0;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:0 var(--gut);background:var(--paper);color:var(--ink);transform:translateY(-102%);transition:transform .7s var(--ease);visibility:hidden}
+  .top ol.open{transform:none;visibility:visible}
+  .top ol a{font-family:var(--serif);text-transform:none;letter-spacing:-.01em;font-size:clamp(2.4rem,11vw,3.6rem);color:var(--ink);border:0;padding:2px 0}
+  .top ol a span{font-family:var(--mono);font-size:.7rem}
+  .top ol a[aria-current="page"]{color:var(--wine)}
+}
+
+/* ---------- motion (restrained) ---------- */
+.rv{animation:rise 1.1s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.dl1{transition-delay:.1s}.dl2{transition-delay:.2s}.dl3{transition-delay:.3s}
+.reveal{animation:clipIn 1.6s var(--ease) both}
+@keyframes clipIn{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.zoom img{transition:transform 1.6s var(--ease)}
+.zoom:hover img{transform:scale(1.025)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.reveal{opacity:1!important;transform:none!important;clip-path:none!important}html{scroll-behavior:auto}}
+
+/* ---------- photo wells (real images go here) ---------- */
+.well{position:relative;margin:0;background:#E7E1D4;overflow:hidden}
+.well img{width:100%;height:100%;object-fit:cover}
+.well.empty{display:flex;flex-direction:column;justify-content:space-between;padding:16px;border:1px solid var(--stone)}
+.well.empty .k{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.well.empty .d{font-family:var(--serif);font-size:clamp(1.2rem,1.8vw,1.6rem);line-height:1.1;color:var(--muted);max-width:18ch}
+.cap{display:grid;gap:4px;margin-top:12px;font-size:.84rem;color:var(--muted);line-height:1.45}
+.cap b{font-family:var(--mono);font-weight:400;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.todo{font-family:var(--mono);font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;color:var(--sienna);border-bottom:1px dotted var(--sienna);padding-bottom:1px;white-space:nowrap}
+
+/* ---------- HOME: cover ---------- */
+.cover{min-height:100vh;padding:132px 0 0;position:relative}
+.cover-top{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--ink)}
+.cover-grid{margin-top:clamp(28px,4vw,56px);align-items:start}
+.cover-portrait{grid-column:1/6;position:sticky;top:110px}
+.cover-portrait .well{aspect-ratio:4/5}
+.cover-name{grid-column:6/13;position:relative}
+.cover-name h1{font-size:clamp(4.6rem,13.4vw,15.5rem);line-height:.8;letter-spacing:-.05em}
+.cover-name h1 span{display:block}
+.cover-name h1 span:nth-child(2){padding-left:1.1em}
+.cover-name h1 em{color:var(--wine);letter-spacing:-.03em}
+.cover-intro{margin-top:clamp(40px,6vw,84px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;max-width:900px}
+.cover-intro p.lede{font-family:var(--serif);font-size:clamp(1.55rem,2.5vw,2.25rem);line-height:1.12;letter-spacing:-.01em}
+.cover-intro p.lede em{color:var(--sienna)}
+.cover-intro .fields{align-self:end}
+.fields li{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--stone);font-size:.95rem}
+.fields ul{margin:0;padding:0;border-top:1px solid var(--stone)}
+.fields li span:first-child{font-family:var(--mono);font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);padding-top:4px}
+.contents{margin-top:clamp(70px,10vw,140px);border-top:1px solid var(--ink)}
+.contents a{display:grid;grid-template-columns:70px 1fr auto;align-items:baseline;gap:20px;padding:20px 0;border-bottom:1px solid var(--stone);text-decoration:none;transition:padding .6s var(--ease)}
+.contents a:hover{padding-left:14px}
+.contents .n{font-family:var(--mono);font-size:.7rem;color:var(--faint)}
+.contents .t{font-family:var(--serif);font-size:clamp(2.2rem,4.8vw,4.6rem);line-height:.95;letter-spacing:-.02em}
+.contents .s{font-family:var(--mono);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:900px){
+  .cover-portrait,.cover-name{grid-column:1/-1;position:static}
+  .cover-name{margin-top:36px}
+  .cover-name h1 span:nth-child(2){padding-left:0}
+  .cover-intro{grid-template-columns:1fr}
+  .contents a{grid-template-columns:44px 1fr}
+  .contents .s{display:none}
+}
+
+/* ---------- section scaffolding ---------- */
+.sec{padding:clamp(110px,14vw,210px) 0 0}
+.sec-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);align-items:end;border-bottom:1px solid var(--ink);padding-bottom:18px;margin-bottom:clamp(50px,6vw,90px)}
+.sec-head .n{grid-column:1/3;font-family:var(--mono);font-size:.7rem;color:var(--faint);padding-bottom:8px}
+.sec-head h2{grid-column:3/10;font-size:clamp(3rem,7.2vw,7.4rem);line-height:.9}
+.sec-head .aside{grid-column:10/13;font-family:var(--mono);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-align:right;padding-bottom:10px}
+@media(max-width:900px){.sec-head .n{grid-column:1/-1}.sec-head h2{grid-column:1/-1;margin-top:10px}.sec-head .aside{grid-column:1/-1;text-align:left;margin-top:14px}}
+.more{display:inline-flex;gap:10px;align-items:center;text-decoration:none;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:3px}
+.more:hover{color:var(--wine)}
+
+/* ---------- WORK: editorial spreads (each composition different) ---------- */
+.spread{padding-top:clamp(90px,12vw,170px)}
+.spread .name{font-family:var(--serif);font-size:clamp(3.6rem,9vw,9.5rem);line-height:.88;letter-spacing:-.035em;text-decoration:none;display:inline-block}
+.spread .name:hover{color:var(--wine)}
+.spread .kick{font-family:var(--mono);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:22px;display:flex;gap:18px;flex-wrap:wrap}
+.spread .dek{font-size:1.12rem;max-width:44ch;margin-top:26px}
+.spread .techs{margin-top:22px;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);line-height:1.9}
+/* 01: full-bleed feature image, title underneath */
+.s1 .well{grid-column:1/-1;aspect-ratio:21/9}
+.s1 .txt{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:inherit;margin-top:44px}
+.s1 .txt>div:first-child{grid-column:1/9}
+.s1 .txt>div:last-child{grid-column:9/13;align-self:end}
+/* 02: small image, oversized title overlapping the gutter */
+.s2 .well{grid-column:2/7;aspect-ratio:4/5}
+.s2 .txt{grid-column:7/13;align-self:end;position:relative;margin-top:-18vw;z-index:1}
+.s2 .name{font-size:clamp(4.6rem,11vw,11rem)}
+/* 03: split, image right, text left at the top */
+.s3 .txt{grid-column:1/6;grid-row:1}
+.s3 .well{grid-column:7/13;grid-row:1;aspect-ratio:3/2}
+.s3 .txt{align-self:start;padding-top:12px}
+/* 04: dark immersive */
+.s4{padding-bottom:clamp(90px,12vw,170px)}
+.s4 .well{grid-column:1/-1;aspect-ratio:16/8;background:#2a2a27}
+.s4 .txt{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:inherit;margin-top:48px}
+.s4 .txt>div:first-child{grid-column:1/8}
+.s4 .txt>div:last-child{grid-column:9/13;align-self:end}
+.s4 .name{color:var(--paper)}
+.s4 .name:hover{color:var(--sienna)}
+.s4 .dek,.s4 .techs,.s4 .kick{color:#b5afa3}
+.s4 .techs{color:#8f897d}
+/* 05: centered-left small image, text right */
+.s5 .well{grid-column:1/5;aspect-ratio:1/1}
+.s5 .txt{grid-column:6/13;align-self:center}
+/* 06: wide image bleeding left */
+.s6 .well{grid-column:-1/6;grid-row:1;aspect-ratio:16/11;margin-left:calc(var(--gut)*-1)}
+.s6 .txt{grid-column:7/13;grid-row:1;align-self:end}
+@media(max-width:900px){
+  .spread .g12>*{grid-column:1/-1 !important;grid-row:auto !important;margin-left:0 !important;margin-top:0 !important}
+  .s2 .txt{margin-top:28px}
+  .s1 .txt>*,.s4 .txt>*{grid-column:1/-1 !important}
+  .s3 .well{margin-top:32px}
+  .s5 .well{aspect-ratio:4/5}
+}
+.work-ix{margin-top:0;border-top:1px solid var(--stone)}
+.work-ix a{display:grid;grid-template-columns:60px 1fr auto;gap:18px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--stone);text-decoration:none}
+.work-ix a:hover .t{color:var(--wine)}
+.work-ix .t{font-family:var(--serif);font-size:clamp(1.6rem,2.8vw,2.4rem);line-height:1}
+.work-ix .n{font-family:var(--mono);font-size:.68rem;color:var(--faint)}
+.work-ix .s{font-family:var(--mono);font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- ABOUT ---------- */
+.intro-spread{padding-top:clamp(140px,16vw,220px)}
+.about-hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);align-items:end}
+.about-hero h1{grid-column:1/8;font-size:clamp(4rem,10vw,10.5rem);line-height:.86;letter-spacing:-.045em}
+.about-hero h1 em{color:var(--wine)}
+.about-hero .well{grid-column:9/13;aspect-ratio:3/4}
+@media(max-width:900px){.about-hero h1,.about-hero .well{grid-column:1/-1}.about-hero .well{margin-top:40px}}
+.pullquote{font-family:var(--serif);font-size:clamp(2.2rem,4.4vw,4.4rem);line-height:1.02;letter-spacing:-.02em;max-width:22ch;margin-top:clamp(90px,12vw,170px)}
+.pullquote em{color:var(--sienna)}
+.bio{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);margin-top:clamp(70px,9vw,130px)}
+.bio .col{grid-column:2/6;font-size:1.06rem;display:grid;gap:20px}
+.bio .col2{grid-column:7/12;font-size:1.06rem;display:grid;gap:20px;align-content:start}
+.bio .col p.todo-line{color:var(--muted);font-style:italic}
+.bio .wide{grid-column:1/-1;margin-top:70px}
+.bio .wide .well{aspect-ratio:21/8}
+@media(max-width:900px){.bio .col,.bio .col2{grid-column:1/-1;margin-top:30px}}
+.tl{margin-top:clamp(90px,12vw,150px);border-top:1px solid var(--ink)}
+.tl li{list-style:none;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);padding:24px 0;border-bottom:1px solid var(--stone);align-items:baseline}
+.tl .y{grid-column:1/3;font-family:var(--mono);font-size:.7rem;color:var(--faint)}
+.tl .t{grid-column:3/10;font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1.1}
+.tl .f{grid-column:10/13;text-align:right}
+.tl ul{margin:0;padding:0}
+@media(max-width:900px){.tl .y{grid-column:1/-1}.tl .t{grid-column:1/-1;margin-top:6px}.tl .f{grid-column:1/-1;text-align:left;margin-top:8px}}
+
+/* ---------- RESEARCH (journal) ---------- */
+.journal-head{padding-top:clamp(140px,15vw,200px)}
+.journal-head h1{font-size:clamp(3.2rem,8.4vw,8.6rem);line-height:.9;letter-spacing:-.04em;max-width:14ch}
+.journal-head h1 em{color:var(--wine)}
+.jrow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);padding:clamp(60px,7vw,100px) 0;border-top:1px solid var(--ink)}
+.jrow .idx{grid-column:1/3;font-family:var(--mono);font-size:.7rem;color:var(--faint);padding-top:10px}
+.jrow .main{grid-column:3/9}
+.jrow .main h2{font-size:clamp(2.2rem,4.4vw,4.2rem);line-height:.98;letter-spacing:-.025em}
+.jrow .main p{font-size:1.06rem;color:var(--muted);margin-top:24px;max-width:58ch}
+.jrow .meta{grid-column:9/13;font-size:.92rem}
+.jrow .meta dl{display:grid;grid-template-columns:1fr;gap:14px;margin:0}
+.jrow .meta dt{font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:3px}
+.jrow .meta dd{margin:0}
+.badge{display:inline-block;font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--wine);color:var(--wine);padding:4px 9px;margin-bottom:24px}
+.badge.solid{background:var(--wine);color:var(--paper)}
+@media(max-width:900px){.jrow .idx,.jrow .main,.jrow .meta{grid-column:1/-1}.jrow .meta{margin-top:26px}}
+.jrow.dark-row{}
+
+/* ---------- NOW (notebook) ---------- */
+.now-head{padding-top:clamp(140px,15vw,200px)}
+.now-head h1{font-size:clamp(3.4rem,9vw,9rem);line-height:.9;letter-spacing:-.04em}
+.now-head h1 em{color:var(--moss)}
+.nb{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);border-top:1px solid var(--ink);margin-top:clamp(50px,7vw,90px)}
+.nb .stamp{grid-column:1/4;padding:26px 0;border-bottom:1px solid var(--stone);font-family:var(--mono);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.nb .stamp b{display:block;font-family:var(--serif);font-weight:400;font-size:2rem;text-transform:none;letter-spacing:-.01em;color:var(--ink);margin-top:10px;line-height:1}
+.nb .body{grid-column:4/13;padding:26px 0;border-bottom:1px solid var(--stone)}
+.nb .entry{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:22px 0;border-bottom:1px dashed var(--stone)}
+.nb .entry:last-child{border-bottom:0}
+.nb .entry h3{font-size:clamp(1.5rem,2.4vw,2.1rem);line-height:1.05}
+.nb .entry .k{font-family:var(--mono);font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;color:var(--moss);padding-top:8px}
+.nb .entry li{font-size:1rem;color:var(--muted);margin:6px 0}
+.nb .entry ul{margin:6px 0 0;padding:0 0 0 0;list-style:none}
+.nb .note{margin-top:34px;font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.live{display:inline-block;width:7px;height:7px;background:var(--sienna);border-radius:50%;margin-right:10px;vertical-align:middle}
+@media(max-width:900px){.nb .stamp,.nb .body{grid-column:1/-1}.nb .entry{grid-template-columns:1fr;gap:8px}}
+
+/* ---------- MEDIA (photo archive) ---------- */
+.media-head{padding-top:clamp(140px,16vw,210px)}
+.media-head .well{aspect-ratio:21/9;margin-top:clamp(40px,6vw,70px)}
+.media-head h1{font-size:clamp(3.4rem,9vw,9rem);line-height:.9;letter-spacing:-.04em;margin-top:40px}
+.media-head h1 em{color:var(--sienna)}
+.mset{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);row-gap:70px;margin-top:clamp(80px,10vw,140px)}
+.mset .m1{grid-column:1/8}
+.mset .m1 .well{aspect-ratio:4/3}
+.mset .m2{grid-column:9/13;margin-top:18vh}
+.mset .m2 .well{aspect-ratio:4/5}
+.mset .m3{grid-column:2/6}
+.mset .m3 .well{aspect-ratio:1/1}
+.mset .m4{grid-column:7/13;margin-top:12vh}
+.mset .m4 .well{aspect-ratio:3/2}
+.mset .cap h4{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,2.6vw,2.3rem);line-height:1.02;color:var(--ink);margin:6px 0 8px;letter-spacing:-.01em}
+.mset .cap p{color:var(--muted)}
+@media(max-width:900px){.mset>*{grid-column:1/-1 !important;margin-top:0 !important}}
+.media-list{margin-top:clamp(90px,12vw,150px);border-top:1px solid var(--ink)}
+.media-list a{display:grid;grid-template-columns:60px 1fr auto;gap:18px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--stone);text-decoration:none}
+.media-list a:hover .t{color:var(--wine)}
+.media-list .n{font-family:var(--mono);font-size:.68rem;color:var(--faint)}
+.media-list .t{font-family:var(--serif);font-size:clamp(1.8rem,3.2vw,2.8rem);line-height:1}
+.media-list .s{color:var(--muted);font-size:.94rem;margin-top:6px}
+
+/* ---------- FOOTER ---------- */
+.foot{margin-top:clamp(140px,16vw,240px);padding:clamp(90px,11vw,160px) 0 36px;background:var(--ink);color:var(--paper)}
+.foot .quote{font-family:var(--serif);font-style:italic;font-size:clamp(3rem,8.4vw,8.6rem);line-height:.92;letter-spacing:-.03em;max-width:15ch}
+.foot .quote em{color:var(--sienna)}
+.foot .row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);margin-top:clamp(70px,9vw,120px);align-items:end;row-gap:28px}
+.foot .mail{grid-column:1/7;font-family:var(--serif);font-size:clamp(1.5rem,2.8vw,2.3rem);text-decoration:none;border-bottom:1px solid var(--sienna);padding-bottom:4px;justify-self:start}
+.foot .mail:hover{color:var(--sienna)}
+.foot .soc{grid-column:8/13;display:flex;gap:28px;justify-content:flex-end;flex-wrap:wrap}
+.foot .soc a,.foot .soc span{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#b5afa3}
+.foot .soc a:hover{color:var(--paper)}
+.foot .fine{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid #3a3a36;padding-top:20px;font-family:var(--mono);font-size:.64rem;letter-spacing:.07em;text-transform:uppercase;color:#8f897d}
+@media(max-width:900px){.foot .mail,.foot .soc{grid-column:1/-1;justify-content:flex-start}}
+
+/* ---------- inner heads, 404 ---------- */
+.phead{padding-top:clamp(140px,16vw,210px)}
+.phead h1{font-size:clamp(4rem,11vw,12rem);line-height:.86;letter-spacing:-.045em}
+.phead h1 em{color:var(--wine)}
+.phead .row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);margin-top:44px;align-items:end}
+.phead .row p{grid-column:1/6;font-family:var(--serif);font-size:clamp(1.4rem,2.2vw,1.9rem);line-height:1.2}
+.phead .row .mono{grid-column:9/13;text-align:right;color:var(--muted)}
+@media(max-width:900px){.phead .row p,.phead .row .mono{grid-column:1/-1;text-align:left;margin-top:16px}}
+.crumb{font-family:var(--mono);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:30px}
+.crumb a{text-decoration:none;color:var(--muted)}
+.crumb a:hover{color:var(--wine)}
+.pcase{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);padding:clamp(56px,7vw,96px) 0;border-top:1px solid var(--stone)}
+.pcase .k{grid-column:1/4;font-family:var(--mono);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;color:var(--wine);padding-top:8px}
+.pcase .v{grid-column:4/13}
+.pcase .v p{font-size:1.1rem;color:var(--muted);max-width:60ch}
+@media(max-width:900px){.pcase .k,.pcase .v{grid-column:1/-1}.pcase .k{margin-bottom:10px}}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:70px}
+.gal .well{aspect-ratio:4/3}
+@media(max-width:900px){.gal{grid-template-columns:1fr}}
+.nf{min-height:100vh;display:flex;align-items:center}
+.nf h1{font-size:clamp(6rem,24vw,22rem);line-height:.8;letter-spacing:-.05em}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <a class="home" href="#/" aria-label="Home">Bhavi <i>V.</i></a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav aria-label="Primary">
+    <ol id="menu">
+      <li><a href="#/work" data-r="/work"><span>01</span>Work</a></li>
+      <li><a href="#/research" data-r="/research"><span>02</span>Research</a></li>
+      <li><a href="#/now" data-r="/now"><span>03</span>Now</a></li>
+      <li><a href="#/media" data-r="/media"><span>04</span>Media</a></li>
+      <li><a href="#/about" data-r="/about"><span>05</span>About</a></li>
+      <li><a href="#/contact" data-r="/contact"><span>06</span>Contact</a></li>
+    </ol>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<script>
+/* ==================================================================
+   CONTENT. Edit here. Items marked "to confirm" need your input.
+   Photo wells: set img to a path such as "assets/heliosx.jpg".
+   ================================================================== */
+const SITE = {
+  name: "Bhavishyaa Vignesh",
+  email: "",          // add contact address
+  linkedin: "",       // add URL
+  github: "",         // add URL
+  updated: "2026-12-24"
+};
+
+const FIELDS = [
+  "Space technology", "Artificial intelligence", "Autonomous systems",
+  "Earth observation", "Satellite data", "Edge computing in orbit",
+  "Wildfire detection", "Space sustainability"
+];
+
+/* Work: each project's photo is a placeholder until you add a screenshot or satellite image. */
+const PROJECTS = [
+  { id:"heliosx", name:"HeliosX", kind:"Built", kindLabel:"Built · wildfire", img:"assets/fire-sulfur-map.png",
+    shot:"Screenshot of the HeliosX interface, or a MODIS/VIIRS hotspot map",
+    summary:"Helios is a NASA Space Apps Challenge project, built with Akhilesh Madhavan. It puts MODIS and VIIRS fire data on one map and one calendar, from 2000 to today, using Google Earth Engine. Its harmonized view scales MODIS counts to VIIRS-equivalent counts using the ratio from years when both satellites were flying.",
+    tags:["NASA MODIS","NASA VIIRS","Google Earth Engine"] },
+  { id:"firescout", name:"FireScout", kind:"Built", kindLabel:"Built · monitoring", img:"",
+    shot:"FireScout dashboard or a hotspot map from the app",
+    summary:"A wildfire monitoring app on an interactive globe. It shows MODIS and VIIRS hotspots, a daily burning-activity calendar, sulfur dioxide from Sentinel-5P, and burn scars from Sentinel-2, with per-place readouts and a watch-this-place check.",
+    tags:["MODIS / VIIRS","Sentinel-5P","Google Earth Engine"] },
+  { id:"watchtower", name:"Watchtower", kind:"Built", kindLabel:"Built · AI agent", img:"",
+    shot:"Watchtower agent output or interface",
+    summary:"An AI wildfire decision-support prototype. It pulls NASA FIRMS detections, groups them into clusters, measures bearing and distance from a chosen point, adds weather and nearby emergency infrastructure, then runs seven AI stages that show their reasoning. Claude is the default model, with Cerebras supported. It is a rebuild of watchtowerV2, made for the MIT Climate & Energy Prize.",
+    tags:["NASA FIRMS","Claude","Cerebras"] },
+  { id:"gpz-watch", name:"GPZ Watch", kind:"Built", kindLabel:"Built · space sustainability", img:"",
+    shot:"Orbital globe of the geostationary protected zone",
+    summary:"An interactive 3D globe, built with CesiumJS, that shows which satellites in the Geostationary Protected Zone were never moved to a graveyard orbit. The current dataset covers 362 satellites, with orbital data from Space-Track and CelesTrak. It runs as four static files.",
+    tags:["CesiumJS","Orbital data","Space sustainability"] },
+  { id:"sulfur-scout", name:"Sulfur Scout", kind:"Built", kindLabel:"Built · environmental", img:"assets/sulfur-talk.jpg",
+    shot:"Sentinel-5P SO₂ map from Google Earth Engine",
+    summary:"An environmental monitoring project using Sentinel-5P satellite data and Google Earth Engine to study sulfur dioxide emissions.",
+    tags:["Sentinel-5P","Google Earth Engine","SO₂"] },
+  { id:"sat-quest", name:"SAT Quest", kind:"Built", kindLabel:"Built · education", img:"",
+    shot:"Screenshot of a SAT Quest question screen",
+    summary:"An interactive SAT preparation web app with 100 levels, units focused on the official SAT domains, a practice lab, analytics, and optional Google sign-in. The app is branded KRYLLION, and your specific role is to confirm.",
+    tags:["Web app","Education","Game-inspired"] }
+];
+
+const RESEARCH = [
+  { yr:"2027", status:"Upcoming", live:true, title:"Accepted to present at SpaceOps 2027, Germany",
+    venue:"SpaceOps 2027, Germany",
+    body:"Accepted to present at SpaceOps 2027 in Germany. The paper title and authorship will be confirmed from the conference record.",
+    todo:true },
+  { yr:"2025", status:"Conference paper", live:false,
+    title:"Modelling and Evaluating Edge Computing in LEO for Global & Persistent Satellite Applications",
+    venue:"SpaceOps 2025", img:"assets/spaceops-2025.jpg",
+    body:"Research involving edge computing architectures in low Earth orbit, and evaluating satellite applications such as wildfire monitoring and dark vessel detection.",
+    todo:true }
+];
+
+const MEDIA = [
+  { k:"TEDx", t:"TEDx speaker", p:"Talk title, event and video to be added.", todo:true, img:"assets/tedx-event.jpg" },
+  { k:"News", t:"NBC and FOX News appearances", p:"Links to the original segments and articles to be added.", todo:true },
+  { k:"Award", t:"Canadian Space Agency BrainHack Hackathon", p:"Winner. Confirm against the official page or certificate.", todo:true }
+];
+
+const NOW = [
+  { h:"Currently building", items:["Add the project you're working on now"] },
+  { h:"Researching", items:["SpaceOps 2027 presentation (Germany)"] },
+  { h:"Learning", items:["Add the skill you're learning"] },
+  { h:"Upcoming", items:["SpaceOps 2027, Germany (accepted to present)"] }
+];
+
+const TIMELINE = [
+  { y:"Year", t:"Masason Foundation Scholar", f:"to confirm" },
+  { y:"Year", t:"Internship at SpaceCopy", f:"to confirm" },
+  { y:"Year", t:"Winner, Canadian Space Agency BrainHack Hackathon", f:"to confirm" },
+  { y:"Year", t:"Built HeliosX, FireScout and Watchtower", f:"to confirm" },
+  { y:"2025", t:"SpaceOps 2025 paper on edge computing in LEO", f:"to confirm" },
+  { y:"Year", t:"TEDx talk", f:"to confirm" },
+  { y:"2027", t:"Accepted to present at SpaceOps 2027, Germany", f:"" }
+];
+
+/* ==================================================================
+   HELPERS
+   ================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TODO = (t = "to confirm") => `<span class="todo">${esc(t)}</span>`;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const dateLabel = () => new Date(SITE.updated + "T00:00:00").toLocaleDateString("en-US", { month:"long", day:"numeric", year:"numeric" });
+
+/* A photo well: real image when set, otherwise a labeled empty frame. */
+function well(img, kind, desc, cls = "", style = "") {
+  if (img) return `<figure class="well zoom reveal ${cls}" style="${style}"><img src="${esc(img)}" alt="${esc(desc)}" loading="lazy"></figure>`;
+  return `<figure class="well empty reveal ${cls}" style="${style}" role="img" aria-label="${esc(desc)}"><span class="k">${esc(kind)}</span><span class="d">${esc(desc)}</span></figure>`;
+}
+
+/* ==================================================================
+   VIEWS
+   ================================================================== */
+const views = {
+
+home() {
+  return `
+  <section class="cover">
+    <div class="wrap">
+      <div class="cover-top mono rv">
+        <span>Portfolio</span>
+        <span>Student researcher · Space technology · AI</span>
+        <span>Updated ${esc(dateLabel())}</span>
+      </div>
+
+      <div class="g12 cover-grid">
+        <div class="cover-portrait rv">
+          ${well("assets/masason-event.jpg", "Portrait", "Bhavishyaa Vignesh presenting at a Masason Foundation event", "")}
+          <p class="cap"><b>On stage</b>Masason Foundation event</p>
+        </div>
+        <div class="cover-name">
+          <h1 class="rv dl1">
+            <span>Bhavishyaa</span>
+            <span><em>Vignesh</em></span>
+          </h1>
+        </div>
+      </div>
+
+      <div class="cover-intro">
+        <p class="lede rv">I go by Bhavi. I build software and research at the intersection of space, AI and Earth intelligence. Turning <em>satellite data into intelligence,</em> and turning ideas into systems.</p>
+        <div class="fields rv dl2">
+          <span class="mono faint" style="display:block;margin-bottom:8px">Fields of work</span>
+          <ul>${FIELDS.map((f,i) => `<li><span>0${i+1}</span><span>${esc(f)}</span></li>`).join("")}</ul>
+        </div>
+      </div>
+
+      <nav class="contents" aria-label="Contents">
+        <a href="#/work"><span class="n">01</span><span class="t">Work</span><span class="s">${PROJECTS.length} projects</span></a>
+        <a href="#/research"><span class="n">02</span><span class="t">Research</span><span class="s">Papers &amp; presentations</span></a>
+        <a href="#/now"><span class="n">03</span><span class="t">Now</span><span class="s">What I'm on</span></a>
+        <a href="#/media"><span class="n">04</span><span class="t">Media</span><span class="s">Talks &amp; press</span></a>
+        <a href="#/about"><span class="n">05</span><span class="t">About</span><span class="s">Story &amp; timeline</span></a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="n rv">01</span>
+        <h2 class="rv">Selected work</h2>
+        <span class="aside rv">Projects I built</span>
+      </div>
+      ${[PROJECTS[0],PROJECTS[4]].map((p,i) => spread(p, i===0?0:4)).join("")}
+      <p style="margin-top:70px"><a class="more" href="#/work">All projects →</a></p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="n rv">02</span>
+        <h2 class="rv">Research</h2>
+        <span class="aside rv">Upcoming · 2027</span>
+      </div>
+      ${RESEARCH.map((r,i)=>researchRow(r,"0"+(i+1))).join("")}
+      <p style="margin-top:50px"><a class="more" href="#/research">Full archive →</a></p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="n rv">03</span>
+        <h2 class="rv">Now</h2>
+        <span class="aside rv">Updated ${esc(dateLabel())}</span>
+      </div>
+      ${nowBlock()}
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="n rv">04</span>
+        <h2 class="rv">Media</h2>
+        <span class="aside rv">Talks &amp; press</span>
+      </div>
+      <div class="mset">
+        ${MEDIA.map((m,i) => mediaCell(m, i)).join("")}
+      </div>
+      <p style="margin-top:70px"><a class="more" href="#/media">Full archive →</a></p>
+    </div>
+  </section>
+
+  ${footer()}`;
+},
+
+about() {
+  return `
+  <section class="intro-spread">
+    <div class="wrap">
+      <div class="about-hero">
+        <h1 class="rv">A <em>builder</em><br>who looks up.</h1>
+        ${well("assets/sulfur-talk.jpg", "Portrait", "Bhavishyaa Vignesh presenting the Sulfur Scout talk", "")}
+      </div>
+      <p class="pullquote rv">Young people shouldn't have to wait until adulthood to <em>contribute</em> to science.</p>
+      <div class="bio">
+        <div class="col rv">
+          <p>I'm a student researcher and software developer. My work sits where space technology, AI and Earth observation meet: wildfire intelligence, environmental monitoring, and the question of how to keep orbit usable.</p>
+          <p class="todo-line">Add how you first became interested in space technology. One specific moment is stronger than a general statement.</p>
+        </div>
+        <div class="col2 rv dl1">
+          <p class="todo-line">Add the experience you've had with scientists, startups and technology organizations.</p>
+          <p><a class="more" href="#/work">See the work →</a></p>
+        </div>
+        <div class="wide">
+          ${well("", "Research or event photo", "Photo from a conference, lab or project, with a caption", "", "aspect-ratio:21/8")}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="n rv">05</span>
+        <h2 class="rv">Journey</h2>
+        <span class="aside rv">In order</span>
+      </div>
+      <ol class="tl">
+        ${TIMELINE.map((t,i) => `<li class="rv dl${(i%3)+1}"><span class="y">${esc(t.y)}</span><span class="t">${esc(t.t)}</span><span class="f">${t.f ? TODO(t.f) : ""}</span></li>`).join("")}
+      </ol>
+    </div>
+  </section>
+
+  ${footer()}`;
+},
+
+work() {
+  return `
+  <section class="phead">
+    <div class="wrap">
+      <p class="crumb rv">01 · Work</p>
+      <h1 class="rv">Projects I <em>built.</em></h1>
+      <div class="row">
+        <p class="rv">Software and research tools for satellite data, wildfire intelligence, orbital sustainability and education.</p>
+        <span class="mono rv">${PROJECTS.length} projects</span>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      ${PROJECTS.map((p,i) => spread(p, i)).join("")}
+    </div>
+  </section>
+  ${footer()}`;
+},
+
+project(id) {
+  const p = PROJECTS.find(x => x.id === id);
+  if (!p) return views.notfound();
+  const i = PROJECTS.indexOf(p);
+  const blocks = ["The problem", "Why it matters", "Technical approach", "My contributions", "Key results"];
+  return `
+  <section class="phead">
+    <div class="wrap">
+      <p class="crumb rv"><a href="#/work">01 · Work</a> &nbsp;/&nbsp; ${esc(p.name)}</p>
+      <h1 class="rv">${esc(p.name)}<em>.</em></h1>
+      <div class="row">
+        <p class="rv">${esc(p.summary)}</p>
+        <span class="mono rv">${esc(p.kindLabel)} · 0${i+1}</span>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      ${p.img
+        ? `<figure class="well reveal" style="aspect-ratio:21/9"><img src="${esc(p.img)}" alt="${esc(p.name)}"></figure>`
+        : well("", "Screenshot or image", p.shot, "", "aspect-ratio:21/9")}
+      <p class="cap" style="margin-top:14px"><b>Technologies</b>${p.tags.map(esc).join(" · ")}</p>
+      <div style="margin-top:70px">
+        ${blocks.map(b => `
+        <div class="pcase rv">
+          <span class="k">${b}</span>
+          <div class="v"><p>${TODO("to write")} Add this section.</p></div>
+        </div>`).join("")}
+        <div class="pcase rv">
+          <span class="k">Links</span>
+          <div class="v"><p>Repository, live demo and publication links ${TODO("add links")}</p></div>
+        </div>
+      </div>
+      <div class="gal">
+        ${well("", "Screenshot", "Interface screenshot")}
+        ${well("", "Diagram", "Architecture or result diagram")}
+        ${well("", "Figure", "Result figure or map")}
+      </div>
+      <p style="margin-top:80px"><a class="more" href="#/work">← Back to all projects</a></p>
+    </div>
+  </section>
+  ${footer()}`;
+},
+
+research() {
+  return `
+  <section class="journal-head">
+    <div class="wrap">
+      <p class="crumb rv">02 · Research</p>
+      <h1 class="rv">Papers &amp; <em>presentations.</em></h1>
+      <p class="rv" style="margin-top:34px;font-family:var(--serif);font-size:clamp(1.4rem,2vw,1.8rem);max-width:40ch;line-height:1.2">Edge computing in low Earth orbit, satellite-based wildfire monitoring, space sustainability and environmental intelligence.</p>
+    </div>
+  </section>
+  <section class="sec" style="padding-top:clamp(70px,8vw,110px)">
+    <div class="wrap">
+      ${RESEARCH.map((r,i) => researchRow(r, "0"+(i+1))).join("")}
+      <div class="jrow rv">
+        <span class="idx">03</span>
+        <div class="main"><h2>Other papers, posters and collaborations</h2><p>Add each entry with authors, venue, year, your contribution and a link.</p></div>
+        <div class="meta"><dl><dt>Status</dt><dd>${TODO("to add")}</dd></dl></div>
+      </div>
+    </div>
+  </section>
+  ${footer()}`;
+},
+
+now() {
+  return `
+  <section class="now-head">
+    <div class="wrap">
+      <p class="crumb rv">03 · Now</p>
+      <h1 class="rv">What I'm <em>on.</em></h1>
+      <div class="nb">
+        <div class="stamp rv">Last updated<b>${esc(dateLabel())}</b></div>
+        <div class="body">
+          ${NOW.map((c,i) => `
+          <div class="entry rv dl${(i%3)+1}">
+            <div><span class="k"><span class="live"></span>${esc(c.h)}</span></div>
+            <div><ul>${c.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+          </div>`).join("")}
+          <p class="note">To update this page, edit the NOW list in the script.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  ${footer()}`;
+},
+
+media() {
+  return `
+  <section class="media-head">
+    <div class="wrap">
+      <p class="crumb rv">04 · Media</p>
+      ${well("assets/masason-event.jpg", "Lead photo", "Bhavishyaa Vignesh presenting at a Masason Foundation event", "rv")}
+      <h1 class="rv">On <em>record.</em></h1>
+      <div class="row" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);margin-top:30px">
+        <p class="rv" style="grid-column:1/7;font-family:var(--serif);font-size:clamp(1.4rem,2vw,1.8rem);line-height:1.2">Talks, press and recognition. Each entry links to its original source.</p>
+      </div>
+    </div>
+  </section>
+  <section class="sec" style="padding-top:clamp(70px,8vw,110px)">
+    <div class="wrap">
+      <div class="mset">${MEDIA.map((m,i) => mediaCell(m, i)).join("")}</div>
+      <div class="media-list">
+        ${MEDIA.map((m,i) => `
+        <a href="#/media" aria-disabled="true">
+          <span class="n">0${i+1}</span>
+          <div><div class="t">${esc(m.t)}</div><div class="s">${esc(m.p)} ${m.todo ? TODO() : ""}</div></div>
+          <span>→</span>
+        </a>`).join("")}
+      </div>
+    </div>
+  </section>
+  ${footer()}`;
+},
+
+notfound() {
+  return `
+  <section class="nf">
+    <div class="wrap">
+      <p class="mono faint">404</p>
+      <h1 style="margin:18px 0 28px">Off <em style="color:var(--wine)">course.</em></h1>
+      <p style="font-family:var(--serif);font-size:1.5rem;margin-bottom:36px">That page isn't here.</p>
+      <a class="more" href="#/">Back home →</a>
+    </div>
+  </section>`;
+}
+};
+
+/* Spread compositions. Each project gets one of six layouts, in order. */
+function spread(p, i) {
+  const v = ["s1","s2","s3","s4","s5","s6"][i % 6];
+  const img = p.img
+    ? `<figure class="well zoom reveal">${`<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">`}</figure>`
+    : well("", "Photo · screenshot", p.shot);
+  return `
+  <article class="spread ${v} rv">
+    <div class="g12">
+      ${img}
+      <div class="txt">
+        <div>
+          <p class="kick"><span>0${i+1}</span><span>${esc(p.kindLabel)}</span></p>
+          <a class="name" href="#/work/${p.id}">${esc(p.name)}</a>
+          <p class="dek">${esc(p.summary)}</p>
+        </div>
+        <div>
+          <p class="techs">${p.tags.map(esc).join("<br>")}</p>
+          <p style="margin-top:26px"><a class="more" href="#/work/${p.id}">Explore →</a></p>
+        </div>
+      </div>
+    </div>
+  </article>`;
+}
+
+function researchRow(r, n) {
+  return `
+  <article class="jrow rv">
+    <span class="idx">${esc(n)}</span>
+    <div class="main">
+      <span class="badge ${r.live ? "solid" : ""}">${esc(r.status)}</span>
+      <h2>${esc(r.title)}</h2>
+      <p>${esc(r.body)}</p>
+      ${r.img ? `<figure class="well zoom reveal" style="aspect-ratio:4/3;margin-top:34px"><img src="${esc(r.img)}" alt="Presenting ${esc(r.title)} at ${esc(r.venue)}" loading="lazy"></figure><p class="cap"><b>${esc(r.venue)}</b>Presenting the paper</p>` : ""}
+    </div>
+    <div class="meta">
+      <dl>
+        <div><dt>Venue</dt><dd>${esc(r.venue)} ${r.todo ? TODO() : ""}</dd></div>
+        <div><dt>Year</dt><dd>${esc(r.yr)}</dd></div>
+        <div><dt>Authors</dt><dd>${TODO()}</dd></div>
+        <div><dt>My contribution</dt><dd>${TODO("to write")}</dd></div>
+        <div><dt>Paper / slides</dt><dd>${TODO("add link")}</dd></div>
+      </dl>
+    </div>
+  </article>`;
+}
+
+function mediaCell(m, i) {
+  const cls = ["m1","m2","m3","m4"][i] || "m4";
+  const ratio = ["4/3","4/5","1/1","3/2"][i] || "3/2";
+  return `
+  <article class="${cls} rv">
+    ${well(m.img || "", m.k + " photo", m.k + " photo: upload with a caption", "", `aspect-ratio:${ratio}`)}
+    <div class="cap">
+      <b>${esc(m.k)}</b>
+      <h4>${esc(m.t)}</h4>
+      <p>${esc(m.p)} ${m.todo ? TODO() : ""}</p>
+    </div>
+  </article>`;
+}
+
+function nowBlock() {
+  return `
+  <div class="nb" style="margin-top:0">
+    <div class="stamp rv">Updated<b>${esc(dateLabel())}</b></div>
+    <div class="body">
+      ${NOW.map((c,i) => `
+      <div class="entry rv dl${(i%3)+1}">
+        <div><span class="k"><span class="live"></span>${esc(c.h)}</span></div>
+        <div><ul>${c.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+      </div>`).join("")}
+    </div>
+  </div>`;
+}
+
+function footer() {
+  return `
+  <footer class="foot" id="contact">
+    <div class="wrap">
+      <p class="mono" style="color:#8f897d;margin-bottom:28px">Contact</p>
+      <p class="quote rv">Curiosity doesn't stop at <em>the edge of Earth.</em></p>
+      <div class="row">
+        <div class="rv" style="grid-column:1/7">
+          ${SITE.email ? `<a class="mail" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>` : `<span class="mail" style="border-color:#8f897d;color:#8f897d">Email ${TODO("add email")}</span>`}
+        </div>
+        <div class="soc rv dl1">
+          ${SITE.linkedin ? `<a href="${esc(SITE.linkedin)}" rel="noopener">LinkedIn</a>` : `<span>LinkedIn ${TODO("add link")}</span>`}
+          ${SITE.github ? `<a href="${esc(SITE.github)}" rel="noopener">GitHub</a>` : `<span>GitHub ${TODO("add link")}</span>`}
+        </div>
+        <div class="fine">
+          <span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span>
+          <span>Updated ${esc(dateLabel())}</span>
+        </div>
+      </div>
+    </div>
+  </footer>`;
+}
+
+/* ==================================================================
+   ROUTER + MOTION
+   ================================================================== */
+const TITLES = {
+  "/": "Bhavishyaa Vignesh (Bhavi): Space, AI and Earth Observation",
+  "/work": "Work · Bhavishyaa Vignesh",
+  "/research": "Research · Bhavishyaa Vignesh",
+  "/now": "Now · Bhavishyaa Vignesh",
+  "/media": "Media · Bhavishyaa Vignesh",
+  "/about": "About · Bhavishyaa Vignesh",
+  "/contact": "Contact · Bhavishyaa Vignesh"
+};
+let io;
+
+function route() {
+  const raw = location.hash.replace(/^#/, "") || "/";
+  const parts = raw.split("/").filter(Boolean);
+  let html, path = null, title = null;
+  if (!parts.length) { path = "/"; html = views.home(); }
+  else if (parts[0] === "work" && parts[1]) { const p = PROJECTS.find(x => x.id === parts[1]); if (p) { path = "/work"; title = p.name; html = views.project(p.id); } }
+  else if (parts.length === 1 && parts[0] === "contact") { path = "/contact"; html = views.home(); }
+  else if (parts.length === 1 && views[parts[0]]) { path = "/" + parts[0]; html = views[parts[0]](); }
+  if (!html) html = views.notfound();
+  const isNotFound = html === views.notfound();
+
+  const main = $("#main");
+  main.style.opacity = 0;
+  setTimeout(() => {
+    main.innerHTML = html;
+    main.style.opacity = 1;
+    document.title = isNotFound ? "Not found · Bhavishyaa Vignesh"
+      : title ? `${title} · Bhavishyaa Vignesh` : TITLES[path] || TITLES["/"];
+    document.querySelectorAll("#menu a").forEach(a => a.dataset.r === path ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+    $("#menu").classList.remove("open");
+    $("#burger").setAttribute("aria-expanded","false");
+    if (raw === "/contact") requestAnimationFrame(() => { const f = $("#contact"); if (f) f.scrollIntoView(); });
+    else window.scrollTo(0, 0);
+    main.focus({ preventScroll: true });
+    observe();
+    tone();
+  }, reduce ? 0 : 180);
+}
+
+function observe() {
+  if (io) io.disconnect();
+  if (reduce) { document.querySelectorAll(".rv,.reveal").forEach(e => e.classList.add("in")); return; }
+  io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+  document.querySelectorAll(".rv,.reveal").forEach(el => io.observe(el));
+  const showVisible = () => document.querySelectorAll(".rv,.reveal").forEach(el => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in"); });
+  showVisible();
+  setTimeout(showVisible, 1200);
+}
+
+/* Header: a thin rule once scrolled; ink bar over dark sections */
+function tone() {
+  const top = $("#top");
+  const update = () => {
+    top.classList.toggle("scrolled", scrollY > 24);
+    let dark = false;
+    for (const el of document.querySelectorAll("main section.dark, footer.foot")) {
+      const r = el.getBoundingClientRect();
+      if (r.top <= 40 && r.bottom > 40) { dark = true; break; }
+    }
+    top.classList.toggle("onDark", dark);
+  };
+  window.onscroll = () => requestAnimationFrame(update);
+  update();
+}
+
+$("#burger").addEventListener("click", () => {
+  const open = $("#menu").classList.toggle("open");
+  $("#burger").setAttribute("aria-expanded", String(open));
+});
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
