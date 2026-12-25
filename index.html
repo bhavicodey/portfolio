@@ -300,6 +300,10 @@ em{font-style:italic}
 @media(max-width:900px){.gal{grid-template-columns:1fr}}
 .nf{min-height:100vh;display:flex;align-items:center}
 .nf h1{font-size:clamp(6rem,24vw,22rem);line-height:.8;letter-spacing:-.05em}
+img[src$=".svg"]{object-fit:contain !important;background:#F5F1E8}
+figure.well:has(img[src$=".svg"]){background:#F5F1E8}
+figure.well:has(img[src$=".svg"]){aspect-ratio:auto !important;height:auto !important}
+img[src$=".svg"]{width:100% !important;height:auto !important}
 </style>
 </head>
 <body>
@@ -331,7 +335,7 @@ const SITE = {
   name: "Bhavishyaa Vignesh",
   email: "",          // add contact address
   linkedin: "",       // add URL
-  github: "",         // add URL
+  github: "https://github.com/bhavicodey",
   updated: "2026-12-24"
 };
 
@@ -342,7 +346,7 @@ const FIELDS = [
 ];
 
 /* Work: each project's photo is a placeholder until you add a screenshot or satellite image. */
-const TD = `<span class="todo">to confirm</span>`;
+const TD = "";
 const PROJECTS = [
   { id:"heliosx", name:"HeliosX", kind:"Built", kindLabel:"Built · wildfire", img:"assets/fire-sulfur-map.png",
     shot:"Screenshot of the HeliosX interface, or a MODIS/VIIRS hotspot map",
@@ -352,11 +356,11 @@ const PROJECTS = [
       problem:`<p>MODIS and VIIRS fire detections come from different instruments and sit in separate archives. Helios puts both on one map and one calendar, covering 2000 to today, so a place's fire history can be read in one view.</p>`,
       why:`<p>Judging whether a month is worse than usual needs a long record. MODIS fire data runs from 2000 and VIIRS fire data from 2012, so the two have to be compared with care. The project was built for the NASA Space Apps Challenge.</p>`,
       approach:`<p>The backend is a Python FastAPI server that calls Google Earth Engine. It reads MODIS fire data, VIIRS fire data (VNP14A1), Sentinel-5P sulfur dioxide and Sentinel-2 burn scars. The Harmonized view uses VIIRS from 2012 on. Before 2012 it uses MODIS multiplied by a factor k, the ratio of VIIRS to MODIS fire counts in the years both satellites were flying. The map colors MODIS red, VIIRS yellow, and places where both detect orange. A render.yaml file deploys the app to Render with an Earth Engine service account, and the key is kept out of the repository.</p>`,
-      mine:`<p>Co-built with Akhilesh Madhavan. The README credits both of you and says the CAD work was done in Blender. ${TD} Describe the parts you built.</p>`,
-      results:`<p>The repository records no measured results. ${TD} Add any Space Apps outcome or test result you can document.</p>`,
+      mine:`<p>Co-built with Akhilesh Madhavan. The README credits both of you and says the CAD work was done in Blender.</p>`,
+      results:`<p>The repository records no measured results.</p>`,
       links:[["Repository","https://github.com/bhavicodey/helios"],["NASA FIRMS (near-real-time fire data)","https://earthdata.nasa.gov/earth-observation-data/near-real-time/firms"],["Google Earth Engine FIRMS catalog","https://developers.google.com/earth-engine/datasets/catalog/FIRMS"]]
     } },
-  { id:"firescout", name:"FireScout", kind:"Built", kindLabel:"Built · monitoring", img:"",
+  { id:"firescout", name:"FireScout", kind:"Built", kindLabel:"Built · monitoring", img:"assets/firescout-layers.svg",
     shot:"FireScout dashboard or a hotspot map from the app",
     summary:"A wildfire monitoring app on an interactive globe. It shows MODIS and VIIRS hotspots, a daily burning-activity calendar, sulfur dioxide from Sentinel-5P, and burn scars from Sentinel-2, with per-place readouts and a watch-this-place check.",
     tags:["MODIS / VIIRS","Sentinel-5P","Google Earth Engine"],
@@ -364,11 +368,11 @@ const PROJECTS = [
       problem:`<p>A fire map shows where fires were detected but not what the air around them looks like. FireScout adds a sulfur dioxide reading and a daily calendar, so detections can be read against nearby air quality.</p>`,
       why:`<p>Sulfur dioxide also comes from volcanoes and industry. A spike near fires means the two occur together, not that one causes the other, and the app says so in its readouts.</p>`,
       approach:`<p>The backend is FastAPI, with all Earth Engine logic in backend/layers.py. Layers include Sentinel-5P offline SO₂ (with the near-real-time product for the last 10 days), MODIS fires from FIRMS, VIIRS VNP14A1 fires from 2012, a daily fire-pixel calendar, and burn scars from Sentinel-2 using dNBR above 0.27, masked to land that was green before the fire. Alert rules are in backend/config.py: an alert when fires and raised SO₂ appear together, and a watch level when fire pixels reach 10 or SO₂ is at least twice the area's 30-day normal. Results are cached for an hour.</p>`,
-      mine:`<p>${TD} The repository lists no author, so describe your role here.</p>`,
+      mine:`<p>The repository lists no author.</p>`,
       results:`<p>The repository records no accuracy measurements. It documents its limits: MODIS and VIIRS detect fires differently, so their daily totals should not be added together or compared directly. The VIIRS product here is a 1 km composite, not the 375 m FIRMS product.</p>`,
       links:[["Repository","https://github.com/bhavicodey/heliosx"],["Sentinel-5P OFFL SO₂ in Earth Engine","https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S5P_OFFL_L3_SO2"],["NASA VIIRS 375 m active fire data","https://www.earthdata.nasa.gov/data/instruments/viirs/near-real-time-data/viirs-i-band-375-m-active-fire-data"]]
     } },
-  { id:"watchtower", name:"Watchtower", kind:"Built", kindLabel:"Built · AI agent", img:"",
+  { id:"watchtower", name:"Watchtower", kind:"Built", kindLabel:"Built · AI agent", img:"assets/watchtower-pipeline.svg",
     shot:"Watchtower agent output or interface",
     summary:"An AI wildfire decision-support prototype. It pulls NASA FIRMS detections, groups them into clusters, measures bearing and distance from a chosen point, adds weather and nearby emergency infrastructure, then runs seven AI stages that show their reasoning. Claude is the default model, with Cerebras supported. It is a rebuild of watchtowerV2, made for the MIT Climate & Energy Prize.",
     tags:["NASA FIRMS","Claude","Cerebras"],
@@ -376,11 +380,11 @@ const PROJECTS = [
       problem:`<p>Satellite fire detections arrive hours after the fact, in raw form. A duty officer needs to know where the detections are, how far they are from a given point, what the weather is doing, and what is nearby, in plain language.</p>`,
       why:`<p>Watchtower is a decision-support prototype, not an emergency warning system. NASA's FIRMS service makes global data available within 3 hours of satellite observation, and the app states that satellites can miss fires under cloud or smoke and can flag hot sources that are not fires.</p>`,
       approach:`<p>The Python server fetches FIRMS detections by bounding box and switches to the standard-processing archive for dates older than about 60 days. It groups detections into clusters within 2 km of each other, sorted by fire radiative power, then measures each cluster's bearing and distance from the chosen point with haversine and bearing functions. Weather comes from Open-Meteo, and nearby fire stations, hospitals, helipads and shelters come from OpenStreetMap Overpass, with no keys needed. The AI layer builds one plain-text fact sheet from this data, including a list of what the data does not contain, and sends it to seven stages: fusion, orchestrator, context, risk, jurisdiction, plan and command. Context, risk and jurisdiction run in parallel. Claude is the default provider. Cerebras is supported through its OpenAI-compatible chat completions endpoint, and it was the provider in the original watchtowerV2 sprint. API keys are read only from the server's .env file and never sent to the browser.</p>`,
-      mine:`<p>The README credits the Watchtower team for the original concept and for watchtowerV2. ${TD} Describe the parts of this rebuild you worked on.</p>`,
-      results:`<p>The main design challenge was keeping AI output tied to the data. The fact sheet, the fixed answer format and a number check address that: the check flags any figure in an answer that does not appear in the fact sheet or in earlier stages. The repository includes a demo mode with synthetic data near Paradise, California, and tests for both the Python and JavaScript code. ${TD} Add any live-run results you can document.</p>`,
+      mine:`<p>The README credits the Watchtower team for the original concept and for watchtowerV2.</p>`,
+      results:`<p>The main design challenge was keeping AI output tied to the data. The fact sheet, the fixed answer format and a number check address that: the check flags any figure in an answer that does not appear in the fact sheet or in earlier stages. The repository includes a demo mode with synthetic data near Paradise, California, and tests for both the Python and JavaScript code.</p>`,
       links:[["Repository","https://github.com/bhavicodey/watchtower-mit"],["NASA FIRMS","https://earthdata.nasa.gov/earth-observation-data/near-real-time/firms"],["Cerebras OpenAI compatibility","https://inference-docs.cerebras.ai/resources/openai.md"]]
     } },
-  { id:"gpz-watch", name:"GPZ Watch", kind:"Built", kindLabel:"Built · space sustainability", img:"",
+  { id:"gpz-watch", name:"GPZ Watch", kind:"Built", kindLabel:"Built · space sustainability", img:"assets/gpz-workflow.svg",
     shot:"Orbital globe of the geostationary protected zone",
     summary:"An interactive 3D globe, built with CesiumJS, that shows which satellites in the Geostationary Protected Zone were never moved to a graveyard orbit. The current dataset covers 362 satellites, with orbital data from Space-Track and CelesTrak. It runs as four static files.",
     tags:["CesiumJS","Orbital data","Space sustainability"],
@@ -388,61 +392,58 @@ const PROJECTS = [
       problem:`<p>Geostationary satellites that reach end of life without being moved to a graveyard orbit keep occupying the belt. GPZ Watch shows them on a 3D globe so they can be found and checked in one place.</p>`,
       why:`<p>ITU-R S.1003.2 is the ITU guidance on protecting the geostationary orbit. It covers moving satellites to graveyard orbits at end of life, and asks that the transfer be done with particular caution to avoid radio interference with active satellites.</p>`,
       approach:`<p>The app is four static files: index.html, a CesiumJS 1.120 globe loaded from jsDelivr, a data.json file with the classifier output, and a 3D model of Arabsat 6A. The dataset is classifier v5.2, covering 362 satellites with TLEs to 30 December 2025. Each record includes the satellite's region (inside or outside the zone), its maneuver count, a rule-based verdict and a notes field. The page can also load a CSV file, or fetch live GEO data from CelesTrak. Orbital history comes from Space-Track gp_history, provided by the US Space Force's 18th Space Defense Squadron.</p>`,
-      mine:`<p>${TD} Describe the parts of the classifier and the globe you built.</p>`,
-      results:`<p>The dataset flags records for manual check, such as a satellite launched in 1969 that the classifier places outside the zone. The repository records no accuracy measurement. ${TD} Add validation results, if any.</p>`,
+      mine:``,
+      results:`<p>The dataset flags records for manual check, such as a satellite launched in 1969 that the classifier places outside the zone. The repository records no accuracy measurement.</p>`,
       links:[["Repository","https://github.com/bhavicodey/gpz-watch"],["ITU-R S.1003.2 (geostationary orbit protection)","https://www.unoosa.org/documents/pdf/spacelaw/sd/R-REC-S1003-2-201012-IPDF-E.pdf"]]
     } },
   { id:"sulfur-scout", name:"Sulfur Scout", kind:"Built", kindLabel:"Built · environmental", img:"assets/sulfur-talk.jpg",
     shot:"Sentinel-5P SO₂ map from Google Earth Engine",
     summary:"An environmental monitoring project using Sentinel-5P satellite data and Google Earth Engine to study sulfur dioxide emissions.",
     tags:["Sentinel-5P","Google Earth Engine","SO₂"] },
-  { id:"sat-quest", name:"SAT Quest", kind:"Built", kindLabel:"Built · education", img:"",
+  { id:"sat-quest", name:"SAT Quest", kind:"Built", kindLabel:"Built · education", img:"assets/satquest-units.svg",
     shot:"Screenshot of a SAT Quest question screen",
-    summary:"An interactive SAT preparation web app with 100 levels, units focused on the official SAT domains, a practice lab, analytics, and optional Google sign-in. The app is branded KRYLLION, and your specific role is to confirm.",
+    summary:"An interactive SAT preparation web app with 100 levels, units focused on the official SAT domains, a practice lab, analytics, and optional Google sign-in. The app is branded KRYLLION.",
     tags:["Web app","Education","Game-inspired"],
     cs:{
       problem:`<p>SAT practice often feels like a list of questions with no sense of progress. SAT Quest turns it into a path of 100 levels, with points, hearts, and units that target specific skills.</p>`,
       why:`<p>The SAT is split into official domains, and a practice plan should show which ones need work. The analytics and weakest-skill views aim to do that.</p>`,
       approach:`<p>This is a static web app with no build step, and it is a progressive web app: it has a manifest and a service worker. Each of the 100 levels awards 12 points, 1,200 in total, and a level is passed at 60% accuracy. Units map to official SAT domains such as Information and Ideas, Standard English Conventions and Algebra. Questions come from questions.js and rw-bank.js, and math-gen.js generates math questions. The practice lab filters by domain and difficulty and offers timed sessions. Guest mode works without an account, and Google sign-in is optional. Stimulus charts are drawn as SVG inside questions.</p>`,
-      mine:`<p>${TD} Confirm your role. The app is branded KRYLLION.</p>`,
-      results:`<p>The repository includes a validation test for the question bank. It records no learner outcome data. ${TD} Add any usage or score results you can document.</p>`,
+      mine:`<p>The app is branded KRYLLION.</p>`,
+      results:`<p>The repository includes a validation test for the question bank. It records no learner outcome data.</p>`,
       links:[["Repository","https://github.com/bhavicodey/sat-quest"]]
     } }
 ];
 
 const RESEARCH = [
-  { yr:"2027", status:"Upcoming", live:true, title:"Accepted to present at SpaceOps 2027, Germany",
-    venue:"SpaceOps 2027, Germany",
-    body:"Accepted to present at SpaceOps 2027 in Germany. The paper title and authorship will be confirmed from the conference record.",
-    todo:true },
+  { yr:"2027", status:"Upcoming", live:true, title:"Accepted to present at SpaceOps 2027",
+    venue:"SpaceOps 2027, Munich, Germany (10–14 May 2027)",
+    body:"Accepted to present at the 19th International Conference on Space Operations, hosted by DLR in Munich." },
   { yr:"2025", status:"Conference paper", live:false,
     title:"Modelling and Evaluating Edge Computing in LEO for Global & Persistent Satellite Applications",
     venue:"SpaceOps 2025", img:"assets/spaceops-2025.jpg",
-    body:"Research involving edge computing architectures in low Earth orbit, and evaluating satellite applications such as wildfire monitoring and dark vessel detection.",
-    todo:true }
+    authors:"Adithya K, Vishesh V, Bhavishyaa V",
+    body:"Presented at SpaceOps 2025. Authors as shown on the conference slide." }
 ];
 
 const MEDIA = [
-  { k:"TEDx", t:"TEDx speaker", p:"Talk title, event and video to be added.", todo:true, img:"assets/tedx-event.jpg" },
-  { k:"News", t:"NBC and FOX News appearances", p:"Links to the original segments and articles to be added.", todo:true },
-  { k:"Award", t:"Canadian Space Agency BrainHack Hackathon", p:"Winner. Confirm against the official page or certificate.", todo:true }
+  { k:"TEDx", t:"TEDx speaker", p:"", img:"assets/tedx-event.jpg" },
+  { k:"News", t:"NBC and FOX News appearances", p:"" },
+  { k:"Award", t:"Canadian Space Agency BrainHack Hackathon", p:"Winner" }
 ];
 
 const NOW = [
-  { h:"Currently building", items:["Add the project you're working on now"] },
-  { h:"Researching", items:["SpaceOps 2027 presentation (Germany)"] },
-  { h:"Learning", items:["Add the skill you're learning"] },
-  { h:"Upcoming", items:["SpaceOps 2027, Germany (accepted to present)"] }
+  { h:"Researching", items:["Edge computing in low Earth orbit"] },
+  { h:"Upcoming", items:["SpaceOps 2027, Munich (accepted to present)"] }
 ];
 
 const TIMELINE = [
-  { y:"Year", t:"Masason Foundation Scholar", f:"to confirm" },
-  { y:"Year", t:"Internship at SpaceCopy", f:"to confirm" },
-  { y:"Year", t:"Winner, Canadian Space Agency BrainHack Hackathon", f:"to confirm" },
-  { y:"Year", t:"Built HeliosX, FireScout and Watchtower", f:"to confirm" },
-  { y:"2025", t:"SpaceOps 2025 paper on edge computing in LEO", f:"to confirm" },
-  { y:"Year", t:"TEDx talk", f:"to confirm" },
-  { y:"2027", t:"Accepted to present at SpaceOps 2027, Germany", f:"" }
+  { t:"Masason Foundation Scholar" },
+  { t:"Internship at SpaceCopy" },
+  { t:"Winner, Canadian Space Agency BrainHack Hackathon" },
+  { t:"Built HeliosX, FireScout and Watchtower" },
+  { y:"2025", t:"SpaceOps 2025 paper on edge computing in LEO" },
+  { t:"TEDx talk" },
+  { y:"2027", t:"Accepted to present at SpaceOps 2027, Munich, Germany" }
 ];
 
 /* ==================================================================
@@ -570,14 +571,9 @@ about() {
       <div class="bio">
         <div class="col rv">
           <p>I'm a student researcher and software developer. My work sits where space technology, AI and Earth observation meet: wildfire intelligence, environmental monitoring, and the question of how to keep orbit usable.</p>
-          <p class="todo-line">Add how you first became interested in space technology. One specific moment is stronger than a general statement.</p>
         </div>
         <div class="col2 rv dl1">
-          <p class="todo-line">Add the experience you've had with scientists, startups and technology organizations.</p>
           <p><a class="more" href="#/work">See the work →</a></p>
-        </div>
-        <div class="wide">
-          ${well("", "Research or event photo", "Photo from a conference, lab or project, with a caption", "", "aspect-ratio:21/8")}
         </div>
       </div>
     </div>
@@ -591,7 +587,7 @@ about() {
         <span class="aside rv">In order</span>
       </div>
       <ol class="tl">
-        ${TIMELINE.map((t,i) => `<li class="rv dl${(i%3)+1}"><span class="y">${esc(t.y)}</span><span class="t">${esc(t.t)}</span><span class="f">${t.f ? TODO(t.f) : ""}</span></li>`).join("")}
+        ${TIMELINE.map((t,i) => `<li class="rv dl${(i%3)+1}">${t.y ? `<span class="y">${esc(t.y)}</span>` : ""}<span class="t">${esc(t.t)}</span></li>`).join("")}
       </ol>
     </div>
   </section>
@@ -625,7 +621,7 @@ project(id) {
   const i = PROJECTS.indexOf(p);
   const cs = p.cs || {};
   const sections = [["The problem",cs.problem],["Why it matters",cs.why],["Technical approach",cs.approach],["My contributions",cs.mine],["Key results",cs.results]];
-  const linkBlock = cs.links ? cs.links.map(([l,u]) => `<p><a href="${u}" target="_blank" rel="noopener">${l}</a></p>`).join("") : `<p>Repository, live demo and publication links ${TODO("add links")}</p>`;
+  const linkBlock = cs.links ? cs.links.map(([l,u]) => `<p><a href="${u}" target="_blank" rel="noopener">${l}</a></p>`).join("") : "";
   return `
   <section class="phead">
     <div class="wrap">
@@ -641,24 +637,17 @@ project(id) {
     <div class="wrap">
       ${p.img
         ? `<figure class="well reveal" style="aspect-ratio:21/9"><img src="${esc(p.img)}" alt="${esc(p.name)}"></figure>`
-        : well("", "Screenshot or image", p.shot, "", "aspect-ratio:21/9")}
+        : ""}
       <p class="cap" style="margin-top:14px"><b>Technologies</b>${p.tags.map(esc).join(" · ")}</p>
       <div style="margin-top:70px">
-        ${sections.map(([k,v]) => `
+        ${sections.filter(([k,v]) => v).map(([k,v]) => `
         <div class="pcase rv">
           <span class="k">${k}</span>
-          <div class="v">${v ? v : `<p>${TODO("to write")} Add this section.</p>`}</div>
+          <div class="v">${v}</div>
         </div>`).join("")}
-        <div class="pcase rv">
-          <span class="k">Links</span>
-          <div class="v">${linkBlock}</div>
-        </div>
+        ${linkBlock ? `<div class="pcase rv"><span class="k">Links</span><div class="v">${linkBlock}</div></div>` : ""}
       </div>
-      <div class="gal">
-        ${well("", "Screenshot", "Interface screenshot")}
-        ${well("", "Diagram", "Architecture or result diagram")}
-        ${well("", "Figure", "Result figure or map")}
-      </div>
+
       <p style="margin-top:80px"><a class="more" href="#/work">← Back to all projects</a></p>
     </div>
   </section>
@@ -679,8 +668,6 @@ research() {
       ${RESEARCH.map((r,i) => researchRow(r, "0"+(i+1))).join("")}
       <div class="jrow rv">
         <span class="idx">03</span>
-        <div class="main"><h2>Other papers, posters and collaborations</h2><p>Add each entry with authors, venue, year, your contribution and a link.</p></div>
-        <div class="meta"><dl><dt>Status</dt><dd>${TODO("to add")}</dd></dl></div>
       </div>
     </div>
   </section>
@@ -701,7 +688,6 @@ now() {
             <div><span class="k"><span class="live"></span>${esc(c.h)}</span></div>
             <div><ul>${c.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
           </div>`).join("")}
-          <p class="note">To update this page, edit the NOW list in the script.</p>
         </div>
       </div>
     </div>
@@ -728,7 +714,7 @@ media() {
         ${MEDIA.map((m,i) => `
         <a href="#/media" aria-disabled="true">
           <span class="n">0${i+1}</span>
-          <div><div class="t">${esc(m.t)}</div><div class="s">${esc(m.p)} ${m.todo ? TODO() : ""}</div></div>
+          <div><div class="t">${esc(m.t)}</div><div class="s">${esc(m.p)}</div></div>
           <span>→</span>
         </a>`).join("")}
       </div>
@@ -755,7 +741,7 @@ function spread(p, i) {
   const v = ["s1","s2","s3","s4","s5","s6"][i % 6];
   const img = p.img
     ? `<figure class="well zoom reveal">${`<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">`}</figure>`
-    : well("", "Photo · screenshot", p.shot);
+    : "";
   return `
   <article class="spread ${v} rv">
     <div class="g12">
@@ -787,11 +773,9 @@ function researchRow(r, n) {
     </div>
     <div class="meta">
       <dl>
-        <div><dt>Venue</dt><dd>${esc(r.venue)} ${r.todo ? TODO() : ""}</dd></div>
+        <div><dt>Venue</dt><dd>${esc(r.venue)}</dd></div>
         <div><dt>Year</dt><dd>${esc(r.yr)}</dd></div>
-        <div><dt>Authors</dt><dd>${TODO()}</dd></div>
-        <div><dt>My contribution</dt><dd>${TODO("to write")}</dd></div>
-        <div><dt>Paper / slides</dt><dd>${TODO("add link")}</dd></div>
+        ${r.authors ? `<div><dt>Authors</dt><dd>${esc(r.authors)}</dd></div>` : ""}
       </dl>
     </div>
   </article>`;
@@ -802,11 +786,11 @@ function mediaCell(m, i) {
   const ratio = ["4/3","4/5","1/1","3/2"][i] || "3/2";
   return `
   <article class="${cls} rv">
-    ${well(m.img || "", m.k + " photo", m.k + " photo: upload with a caption", "", `aspect-ratio:${ratio}`)}
+    ${m.img ? well(m.img, m.k + " photo", m.k + " photo", "", `aspect-ratio:${ratio}`) : ""}
     <div class="cap">
       <b>${esc(m.k)}</b>
       <h4>${esc(m.t)}</h4>
-      <p>${esc(m.p)} ${m.todo ? TODO() : ""}</p>
+      ${m.p ? `<p>${esc(m.p)}</p>` : ""}
     </div>
   </article>`;
 }
@@ -833,11 +817,11 @@ function footer() {
       <p class="quote rv">Curiosity doesn't stop at <em>the edge of Earth.</em></p>
       <div class="row">
         <div class="rv" style="grid-column:1/7">
-          ${SITE.email ? `<a class="mail" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>` : `<span class="mail" style="border-color:#8f897d;color:#8f897d">Email ${TODO("add email")}</span>`}
+          ${SITE.email ? `<a class="mail" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>` : ""}
         </div>
         <div class="soc rv dl1">
-          ${SITE.linkedin ? `<a href="${esc(SITE.linkedin)}" rel="noopener">LinkedIn</a>` : `<span>LinkedIn ${TODO("add link")}</span>`}
-          ${SITE.github ? `<a href="${esc(SITE.github)}" rel="noopener">GitHub</a>` : `<span>GitHub ${TODO("add link")}</span>`}
+          ${SITE.linkedin ? `<a href="${esc(SITE.linkedin)}" rel="noopener">LinkedIn</a>` : ""}
+          ${SITE.github ? `<a href="${esc(SITE.github)}" rel="noopener">GitHub</a>` : ""}
         </div>
         <div class="fine">
           <span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span>
