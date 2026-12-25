@@ -358,6 +358,7 @@ const PROJECTS = [
       approach:`<p>The backend is a Python FastAPI server that calls Google Earth Engine. It reads MODIS fire data, VIIRS fire data (VNP14A1), Sentinel-5P sulfur dioxide and Sentinel-2 burn scars. The Harmonized view uses VIIRS from 2012 on. Before 2012 it uses MODIS multiplied by a factor k, the ratio of VIIRS to MODIS fire counts in the years both satellites were flying. The map colors MODIS red, VIIRS yellow, and places where both detect orange. A render.yaml file deploys the app to Render with an Earth Engine service account, and the key is kept out of the repository.</p>`,
       mine:`<p>Co-built with Akhilesh Madhavan. The README credits both of you and says the CAD work was done in Blender.</p>`,
       results:`<p>The repository records no measured results.</p>`,
+      gallery:[["assets/helios-cad-modis.jpg","CAD render of the Terra (EOS AM-1) satellite, made in Blender for Helios. Terra carries the MODIS instrument."]],
       links:[["Repository","https://github.com/bhavicodey/helios"],["NASA FIRMS (near-real-time fire data)","https://earthdata.nasa.gov/earth-observation-data/near-real-time/firms"],["Google Earth Engine FIRMS catalog","https://developers.google.com/earth-engine/datasets/catalog/FIRMS"]]
     } },
   { id:"firescout", name:"FireScout", kind:"Built", kindLabel:"Built · monitoring", img:"assets/firescout-layers.svg",
@@ -370,6 +371,7 @@ const PROJECTS = [
       approach:`<p>The backend is FastAPI, with all Earth Engine logic in backend/layers.py. Layers include Sentinel-5P offline SO₂ (with the near-real-time product for the last 10 days), MODIS fires from FIRMS, VIIRS VNP14A1 fires from 2012, a daily fire-pixel calendar, and burn scars from Sentinel-2 using dNBR above 0.27, masked to land that was green before the fire. Alert rules are in backend/config.py: an alert when fires and raised SO₂ appear together, and a watch level when fire pixels reach 10 or SO₂ is at least twice the area's 30-day normal. Results are cached for an hour.</p>`,
       mine:`<p>The repository lists no author.</p>`,
       results:`<p>The repository records no accuracy measurements. It documents its limits: MODIS and VIIRS detect fires differently, so their daily totals should not be added together or compared directly. The VIIRS product here is a 1 km composite, not the 375 m FIRMS product.</p>`,
+      gallery:[["assets/firescout-render.jpg","Illustration from the FireScout repository. Its README describes the render as an illustration, not a simulation."]],
       links:[["Repository","https://github.com/bhavicodey/heliosx"],["Sentinel-5P OFFL SO₂ in Earth Engine","https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S5P_OFFL_L3_SO2"],["NASA VIIRS 375 m active fire data","https://www.earthdata.nasa.gov/data/instruments/viirs/near-real-time-data/viirs-i-band-375-m-active-fire-data"]]
     } },
   { id:"watchtower", name:"Watchtower", kind:"Built", kindLabel:"Built · AI agent", img:"assets/watchtower-pipeline.svg",
@@ -639,6 +641,7 @@ project(id) {
         ? `<figure class="well reveal" style="aspect-ratio:21/9"><img src="${esc(p.img)}" alt="${esc(p.name)}"></figure>`
         : ""}
       <p class="cap" style="margin-top:14px"><b>Technologies</b>${p.tags.map(esc).join(" · ")}</p>
+      ${(cs.gallery||[]).map(([src,cap]) => `<figure class="well reveal" style="margin-top:50px"><img src="${src}" alt="${esc(cap)}" loading="lazy"></figure><p class="cap" style="margin-top:12px">${esc(cap)}</p>`).join("")}
       <div style="margin-top:70px">
         ${sections.filter(([k,v]) => v).map(([k,v]) => `
         <div class="pcase rv">
