@@ -342,23 +342,56 @@ const FIELDS = [
 ];
 
 /* Work: each project's photo is a placeholder until you add a screenshot or satellite image. */
+const TD = `<span class="todo">to confirm</span>`;
 const PROJECTS = [
   { id:"heliosx", name:"HeliosX", kind:"Built", kindLabel:"Built · wildfire", img:"assets/fire-sulfur-map.png",
     shot:"Screenshot of the HeliosX interface, or a MODIS/VIIRS hotspot map",
     summary:"Helios is a NASA Space Apps Challenge project, built with Akhilesh Madhavan. It puts MODIS and VIIRS fire data on one map and one calendar, from 2000 to today, using Google Earth Engine. Its harmonized view scales MODIS counts to VIIRS-equivalent counts using the ratio from years when both satellites were flying.",
-    tags:["NASA MODIS","NASA VIIRS","Google Earth Engine"] },
+    tags:["NASA MODIS","NASA VIIRS","Google Earth Engine"],
+    cs:{
+      problem:`<p>MODIS and VIIRS fire detections come from different instruments and sit in separate archives. Helios puts both on one map and one calendar, covering 2000 to today, so a place's fire history can be read in one view.</p>`,
+      why:`<p>Judging whether a month is worse than usual needs a long record. MODIS fire data runs from 2000 and VIIRS fire data from 2012, so the two have to be compared with care. The project was built for the NASA Space Apps Challenge.</p>`,
+      approach:`<p>The backend is a Python FastAPI server that calls Google Earth Engine. It reads MODIS fire data, VIIRS fire data (VNP14A1), Sentinel-5P sulfur dioxide and Sentinel-2 burn scars. The Harmonized view uses VIIRS from 2012 on. Before 2012 it uses MODIS multiplied by a factor k, the ratio of VIIRS to MODIS fire counts in the years both satellites were flying. The map colors MODIS red, VIIRS yellow, and places where both detect orange. A render.yaml file deploys the app to Render with an Earth Engine service account, and the key is kept out of the repository.</p>`,
+      mine:`<p>Co-built with Akhilesh Madhavan. The README credits both of you and says the CAD work was done in Blender. ${TD} Describe the parts you built.</p>`,
+      results:`<p>The repository records no measured results. ${TD} Add any Space Apps outcome or test result you can document.</p>`,
+      links:[["Repository","https://github.com/bhavicodey/helios"],["NASA FIRMS (near-real-time fire data)","https://earthdata.nasa.gov/earth-observation-data/near-real-time/firms"],["Google Earth Engine FIRMS catalog","https://developers.google.com/earth-engine/datasets/catalog/FIRMS"]]
+    } },
   { id:"firescout", name:"FireScout", kind:"Built", kindLabel:"Built · monitoring", img:"",
     shot:"FireScout dashboard or a hotspot map from the app",
     summary:"A wildfire monitoring app on an interactive globe. It shows MODIS and VIIRS hotspots, a daily burning-activity calendar, sulfur dioxide from Sentinel-5P, and burn scars from Sentinel-2, with per-place readouts and a watch-this-place check.",
-    tags:["MODIS / VIIRS","Sentinel-5P","Google Earth Engine"] },
+    tags:["MODIS / VIIRS","Sentinel-5P","Google Earth Engine"],
+    cs:{
+      problem:`<p>A fire map shows where fires were detected but not what the air around them looks like. FireScout adds a sulfur dioxide reading and a daily calendar, so detections can be read against nearby air quality.</p>`,
+      why:`<p>Sulfur dioxide also comes from volcanoes and industry. A spike near fires means the two occur together, not that one causes the other, and the app says so in its readouts.</p>`,
+      approach:`<p>The backend is FastAPI, with all Earth Engine logic in backend/layers.py. Layers include Sentinel-5P offline SO₂ (with the near-real-time product for the last 10 days), MODIS fires from FIRMS, VIIRS VNP14A1 fires from 2012, a daily fire-pixel calendar, and burn scars from Sentinel-2 using dNBR above 0.27, masked to land that was green before the fire. Alert rules are in backend/config.py: an alert when fires and raised SO₂ appear together, and a watch level when fire pixels reach 10 or SO₂ is at least twice the area's 30-day normal. Results are cached for an hour.</p>`,
+      mine:`<p>${TD} The repository lists no author, so describe your role here.</p>`,
+      results:`<p>The repository records no accuracy measurements. It documents its limits: MODIS and VIIRS detect fires differently, so their daily totals should not be added together or compared directly. The VIIRS product here is a 1 km composite, not the 375 m FIRMS product.</p>`,
+      links:[["Repository","https://github.com/bhavicodey/heliosx"],["Sentinel-5P OFFL SO₂ in Earth Engine","https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S5P_OFFL_L3_SO2"],["NASA VIIRS 375 m active fire data","https://www.earthdata.nasa.gov/data/instruments/viirs/near-real-time-data/viirs-i-band-375-m-active-fire-data"]]
+    } },
   { id:"watchtower", name:"Watchtower", kind:"Built", kindLabel:"Built · AI agent", img:"",
     shot:"Watchtower agent output or interface",
     summary:"An AI wildfire decision-support prototype. It pulls NASA FIRMS detections, groups them into clusters, measures bearing and distance from a chosen point, adds weather and nearby emergency infrastructure, then runs seven AI stages that show their reasoning. Claude is the default model, with Cerebras supported. It is a rebuild of watchtowerV2, made for the MIT Climate & Energy Prize.",
-    tags:["NASA FIRMS","Claude","Cerebras"] },
+    tags:["NASA FIRMS","Claude","Cerebras"],
+    cs:{
+      problem:`<p>Satellite fire detections arrive hours after the fact, in raw form. A duty officer needs to know where the detections are, how far they are from a given point, what the weather is doing, and what is nearby, in plain language.</p>`,
+      why:`<p>Watchtower is a decision-support prototype, not an emergency warning system. NASA's FIRMS service makes global data available within 3 hours of satellite observation, and the app states that satellites can miss fires under cloud or smoke and can flag hot sources that are not fires.</p>`,
+      approach:`<p>The Python server fetches FIRMS detections by bounding box and switches to the standard-processing archive for dates older than about 60 days. It groups detections into clusters within 2 km of each other, sorted by fire radiative power, then measures each cluster's bearing and distance from the chosen point with haversine and bearing functions. Weather comes from Open-Meteo, and nearby fire stations, hospitals, helipads and shelters come from OpenStreetMap Overpass, with no keys needed. The AI layer builds one plain-text fact sheet from this data, including a list of what the data does not contain, and sends it to seven stages: fusion, orchestrator, context, risk, jurisdiction, plan and command. Context, risk and jurisdiction run in parallel. Claude is the default provider. Cerebras is supported through its OpenAI-compatible chat completions endpoint, and it was the provider in the original watchtowerV2 sprint. API keys are read only from the server's .env file and never sent to the browser.</p>`,
+      mine:`<p>The README credits the Watchtower team for the original concept and for watchtowerV2. ${TD} Describe the parts of this rebuild you worked on.</p>`,
+      results:`<p>The main design challenge was keeping AI output tied to the data. The fact sheet, the fixed answer format and a number check address that: the check flags any figure in an answer that does not appear in the fact sheet or in earlier stages. The repository includes a demo mode with synthetic data near Paradise, California, and tests for both the Python and JavaScript code. ${TD} Add any live-run results you can document.</p>`,
+      links:[["Repository","https://github.com/bhavicodey/watchtower-mit"],["NASA FIRMS","https://earthdata.nasa.gov/earth-observation-data/near-real-time/firms"],["Cerebras OpenAI compatibility","https://inference-docs.cerebras.ai/resources/openai.md"]]
+    } },
   { id:"gpz-watch", name:"GPZ Watch", kind:"Built", kindLabel:"Built · space sustainability", img:"",
     shot:"Orbital globe of the geostationary protected zone",
     summary:"An interactive 3D globe, built with CesiumJS, that shows which satellites in the Geostationary Protected Zone were never moved to a graveyard orbit. The current dataset covers 362 satellites, with orbital data from Space-Track and CelesTrak. It runs as four static files.",
-    tags:["CesiumJS","Orbital data","Space sustainability"] },
+    tags:["CesiumJS","Orbital data","Space sustainability"],
+    cs:{
+      problem:`<p>Geostationary satellites that reach end of life without being moved to a graveyard orbit keep occupying the belt. GPZ Watch shows them on a 3D globe so they can be found and checked in one place.</p>`,
+      why:`<p>ITU-R S.1003.2 is the ITU guidance on protecting the geostationary orbit. It covers moving satellites to graveyard orbits at end of life, and asks that the transfer be done with particular caution to avoid radio interference with active satellites.</p>`,
+      approach:`<p>The app is four static files: index.html, a CesiumJS 1.120 globe loaded from jsDelivr, a data.json file with the classifier output, and a 3D model of Arabsat 6A. The dataset is classifier v5.2, covering 362 satellites with TLEs to 30 December 2025. Each record includes the satellite's region (inside or outside the zone), its maneuver count, a rule-based verdict and a notes field. The page can also load a CSV file, or fetch live GEO data from CelesTrak. Orbital history comes from Space-Track gp_history, provided by the US Space Force's 18th Space Defense Squadron.</p>`,
+      mine:`<p>${TD} Describe the parts of the classifier and the globe you built.</p>`,
+      results:`<p>The dataset flags records for manual check, such as a satellite launched in 1969 that the classifier places outside the zone. The repository records no accuracy measurement. ${TD} Add validation results, if any.</p>`,
+      links:[["Repository","https://github.com/bhavicodey/gpz-watch"],["ITU-R S.1003.2 (geostationary orbit protection)","https://www.unoosa.org/documents/pdf/spacelaw/sd/R-REC-S1003-2-201012-IPDF-E.pdf"]]
+    } },
   { id:"sulfur-scout", name:"Sulfur Scout", kind:"Built", kindLabel:"Built · environmental", img:"assets/sulfur-talk.jpg",
     shot:"Sentinel-5P SO₂ map from Google Earth Engine",
     summary:"An environmental monitoring project using Sentinel-5P satellite data and Google Earth Engine to study sulfur dioxide emissions.",
@@ -366,7 +399,15 @@ const PROJECTS = [
   { id:"sat-quest", name:"SAT Quest", kind:"Built", kindLabel:"Built · education", img:"",
     shot:"Screenshot of a SAT Quest question screen",
     summary:"An interactive SAT preparation web app with 100 levels, units focused on the official SAT domains, a practice lab, analytics, and optional Google sign-in. The app is branded KRYLLION, and your specific role is to confirm.",
-    tags:["Web app","Education","Game-inspired"] }
+    tags:["Web app","Education","Game-inspired"],
+    cs:{
+      problem:`<p>SAT practice often feels like a list of questions with no sense of progress. SAT Quest turns it into a path of 100 levels, with points, hearts, and units that target specific skills.</p>`,
+      why:`<p>The SAT is split into official domains, and a practice plan should show which ones need work. The analytics and weakest-skill views aim to do that.</p>`,
+      approach:`<p>This is a static web app with no build step, and it is a progressive web app: it has a manifest and a service worker. Each of the 100 levels awards 12 points, 1,200 in total, and a level is passed at 60% accuracy. Units map to official SAT domains such as Information and Ideas, Standard English Conventions and Algebra. Questions come from questions.js and rw-bank.js, and math-gen.js generates math questions. The practice lab filters by domain and difficulty and offers timed sessions. Guest mode works without an account, and Google sign-in is optional. Stimulus charts are drawn as SVG inside questions.</p>`,
+      mine:`<p>${TD} Confirm your role. The app is branded KRYLLION.</p>`,
+      results:`<p>The repository includes a validation test for the question bank. It records no learner outcome data. ${TD} Add any usage or score results you can document.</p>`,
+      links:[["Repository","https://github.com/bhavicodey/sat-quest"]]
+    } }
 ];
 
 const RESEARCH = [
@@ -582,7 +623,9 @@ project(id) {
   const p = PROJECTS.find(x => x.id === id);
   if (!p) return views.notfound();
   const i = PROJECTS.indexOf(p);
-  const blocks = ["The problem", "Why it matters", "Technical approach", "My contributions", "Key results"];
+  const cs = p.cs || {};
+  const sections = [["The problem",cs.problem],["Why it matters",cs.why],["Technical approach",cs.approach],["My contributions",cs.mine],["Key results",cs.results]];
+  const linkBlock = cs.links ? cs.links.map(([l,u]) => `<p><a href="${u}" target="_blank" rel="noopener">${l}</a></p>`).join("") : `<p>Repository, live demo and publication links ${TODO("add links")}</p>`;
   return `
   <section class="phead">
     <div class="wrap">
@@ -601,14 +644,14 @@ project(id) {
         : well("", "Screenshot or image", p.shot, "", "aspect-ratio:21/9")}
       <p class="cap" style="margin-top:14px"><b>Technologies</b>${p.tags.map(esc).join(" · ")}</p>
       <div style="margin-top:70px">
-        ${blocks.map(b => `
+        ${sections.map(([k,v]) => `
         <div class="pcase rv">
-          <span class="k">${b}</span>
-          <div class="v"><p>${TODO("to write")} Add this section.</p></div>
+          <span class="k">${k}</span>
+          <div class="v">${v ? v : `<p>${TODO("to write")} Add this section.</p>`}</div>
         </div>`).join("")}
         <div class="pcase rv">
           <span class="k">Links</span>
-          <div class="v"><p>Repository, live demo and publication links ${TODO("add links")}</p></div>
+          <div class="v">${linkBlock}</div>
         </div>
       </div>
       <div class="gal">
