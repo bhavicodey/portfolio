@@ -260,8 +260,7 @@ em{font-style:italic}
 .mset .cap p{color:var(--muted)}
 @media(max-width:900px){.mset>*{grid-column:1/-1 !important;margin-top:0 !important}}
 .media-list{margin-top:clamp(90px,12vw,150px);border-top:1px solid var(--ink)}
-.media-list a{display:grid;grid-template-columns:60px 1fr auto;gap:18px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--stone);text-decoration:none}
-.media-list a:hover .t{color:var(--wine)}
+.media-list .mrow{display:grid;grid-template-columns:60px 1fr;gap:18px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--stone)}
 .media-list .n{font-family:var(--mono);font-size:.68rem;color:var(--faint)}
 .media-list .t{font-family:var(--serif);font-size:clamp(1.8rem,3.2vw,2.8rem);line-height:1}
 .media-list .s{color:var(--muted);font-size:.94rem;margin-top:6px}
@@ -356,8 +355,8 @@ const PROJECTS = [
       problem:`<p>MODIS and VIIRS fire detections come from different instruments and sit in separate archives. Helios puts both on one map and one calendar, covering 2000 to today, so a place's fire history can be read in one view.</p>`,
       why:`<p>Judging whether a month is worse than usual needs a long record. MODIS fire data runs from 2000 and VIIRS fire data from 2012, so the two have to be compared with care. The project was built for the NASA Space Apps Challenge.</p>`,
       approach:`<p>The backend is a Python FastAPI server that calls Google Earth Engine. It reads MODIS fire data, VIIRS fire data (VNP14A1), Sentinel-5P sulfur dioxide and Sentinel-2 burn scars. The Harmonized view uses VIIRS from 2012 on. Before 2012 it uses MODIS multiplied by a factor k, the ratio of VIIRS to MODIS fire counts in the years both satellites were flying. The map colors MODIS red, VIIRS yellow, and places where both detect orange. A render.yaml file deploys the app to Render with an Earth Engine service account, and the key is kept out of the repository.</p>`,
-      mine:`<p>Co-built with Akhilesh Madhavan. The README credits both of you and says the CAD work was done in Blender.</p>`,
-      results:`<p>The repository records no measured results.</p>`,
+      mine:`<p>Co-built with Akhilesh Madhavan.</p>`,
+      results:`<p>No measured results are published yet.</p>`,
       gallery:[["assets/helios-cad-modis.jpg","CAD render of the Terra (EOS AM-1) satellite, made in Blender for Helios. Terra carries the MODIS instrument."]],
       links:[["Repository","https://github.com/bhavicodey/helios"],["NASA FIRMS (near-real-time fire data)","https://earthdata.nasa.gov/earth-observation-data/near-real-time/firms"],["Google Earth Engine FIRMS catalog","https://developers.google.com/earth-engine/datasets/catalog/FIRMS"]]
     } },
@@ -369,8 +368,8 @@ const PROJECTS = [
       problem:`<p>A fire map shows where fires were detected but not what the air around them looks like. FireScout adds a sulfur dioxide reading and a daily calendar, so detections can be read against nearby air quality.</p>`,
       why:`<p>Sulfur dioxide also comes from volcanoes and industry. A spike near fires means the two occur together, not that one causes the other, and the app says so in its readouts.</p>`,
       approach:`<p>The backend is FastAPI, with all Earth Engine logic in backend/layers.py. Layers include Sentinel-5P offline SO₂ (with the near-real-time product for the last 10 days), MODIS fires from FIRMS, VIIRS VNP14A1 fires from 2012, a daily fire-pixel calendar, and burn scars from Sentinel-2 using dNBR above 0.27, masked to land that was green before the fire. Alert rules are in backend/config.py: an alert when fires and raised SO₂ appear together, and a watch level when fire pixels reach 10 or SO₂ is at least twice the area's 30-day normal. Results are cached for an hour.</p>`,
-      mine:`<p>The repository lists no author.</p>`,
-      results:`<p>The repository records no accuracy measurements. It documents its limits: MODIS and VIIRS detect fires differently, so their daily totals should not be added together or compared directly. The VIIRS product here is a 1 km composite, not the 375 m FIRMS product.</p>`,
+      mine:``,
+      results:`<p>No accuracy measurements are published yet. The app documents its limits: MODIS and VIIRS detect fires differently, so their daily totals should not be added together or compared directly. The VIIRS product here is a 1 km composite, not the 375 m FIRMS product.</p>`,
       gallery:[["assets/firescout-render.jpg","Illustration from the FireScout repository. Its README describes the render as an illustration, not a simulation."]],
       links:[["Repository","https://github.com/bhavicodey/heliosx"],["Sentinel-5P OFFL SO₂ in Earth Engine","https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S5P_OFFL_L3_SO2"],["NASA VIIRS 375 m active fire data","https://www.earthdata.nasa.gov/data/instruments/viirs/near-real-time-data/viirs-i-band-375-m-active-fire-data"]]
     } },
@@ -382,7 +381,7 @@ const PROJECTS = [
       problem:`<p>Satellite fire detections arrive hours after the fact, in raw form. A duty officer needs to know where the detections are, how far they are from a given point, what the weather is doing, and what is nearby, in plain language.</p>`,
       why:`<p>Watchtower is a decision-support prototype, not an emergency warning system. NASA's FIRMS service makes global data available within 3 hours of satellite observation, and the app states that satellites can miss fires under cloud or smoke and can flag hot sources that are not fires.</p>`,
       approach:`<p>The Python server fetches FIRMS detections by bounding box and switches to the standard-processing archive for dates older than about 60 days. It groups detections into clusters within 2 km of each other, sorted by fire radiative power, then measures each cluster's bearing and distance from the chosen point with haversine and bearing functions. Weather comes from Open-Meteo, and nearby fire stations, hospitals, helipads and shelters come from OpenStreetMap Overpass, with no keys needed. The AI layer builds one plain-text fact sheet from this data, including a list of what the data does not contain, and sends it to seven stages: fusion, orchestrator, context, risk, jurisdiction, plan and command. Context, risk and jurisdiction run in parallel. Claude is the default provider. Cerebras is supported through its OpenAI-compatible chat completions endpoint, and it was the provider in the original watchtowerV2 sprint. API keys are read only from the server's .env file and never sent to the browser.</p>`,
-      mine:`<p>The README credits the Watchtower team for the original concept and for watchtowerV2.</p>`,
+      mine:`<p>The original concept and watchtowerV2 are by the Watchtower team.</p>`,
       results:`<p>The main design challenge was keeping AI output tied to the data. The fact sheet, the fixed answer format and a number check address that: the check flags any figure in an answer that does not appear in the fact sheet or in earlier stages. The repository includes a demo mode with synthetic data near Paradise, California, and tests for both the Python and JavaScript code.</p>`,
       links:[["Repository","https://github.com/bhavicodey/watchtower-mit"],["NASA FIRMS","https://earthdata.nasa.gov/earth-observation-data/near-real-time/firms"],["Cerebras OpenAI compatibility","https://inference-docs.cerebras.ai/resources/openai.md"]]
     } },
@@ -395,7 +394,7 @@ const PROJECTS = [
       why:`<p>ITU-R S.1003.2 is the ITU guidance on protecting the geostationary orbit. It covers moving satellites to graveyard orbits at end of life, and asks that the transfer be done with particular caution to avoid radio interference with active satellites.</p>`,
       approach:`<p>The research behind the dataset is a draft paper that uses 25 years of Space-Track TLE data for the 362 GEO-region satellites. It detects maneuvers from jumps in semi-major axis (SMA). Loss of East-West control is flagged when the SMA drifts with a slope above 0.05 km per day after the last maneuver. A satellite that shows a regular SMA oscillation is treated as actively station-keeping and excluded from the undisposed population. The paper is still in draft, so its final results are not published here.</p><p>The app is four static files: index.html, a CesiumJS 1.120 globe loaded from jsDelivr, a data.json file with the classifier output, and a 3D model of Arabsat 6A. The dataset is classifier v5.2, covering 362 satellites with TLEs to 30 December 2025. Each record includes the satellite's region (inside or outside the zone), its maneuver count, a rule-based verdict and a notes field. The page can also load a CSV file, or fetch live GEO data from CelesTrak. Orbital history comes from Space-Track gp_history, provided by the US Space Force's 18th Space Defense Squadron.</p>`,
       mine:``,
-      results:`<p>The dataset flags records for manual check, such as a satellite launched in 1969 that the classifier places outside the zone. The repository records no accuracy measurement.</p>`,
+      results:`<p>The dataset flags records for manual check, such as a satellite launched in 1969 that the classifier places outside the zone. No accuracy measurement is published yet.</p>`,
       links:[["Repository","https://github.com/bhavicodey/gpz-watch"],["ITU-R S.1003.2 (geostationary orbit protection)","https://www.unoosa.org/documents/pdf/spacelaw/sd/R-REC-S1003-2-201012-IPDF-E.pdf"]]
     } },
   { id:"sulfur-scout", name:"Sulfur Scout", kind:"Built", kindLabel:"Built · environmental", img:"assets/sulfur-talk.jpg",
@@ -410,8 +409,8 @@ const PROJECTS = [
       problem:`<p>SAT practice often feels like a list of questions with no sense of progress. SAT Quest turns it into a path of 100 levels, with points, hearts, and units that target specific skills.</p>`,
       why:`<p>The SAT is split into official domains, and a practice plan should show which ones need work. The analytics and weakest-skill views aim to do that.</p>`,
       approach:`<p>This is a static web app with no build step, and it is a progressive web app: it has a manifest and a service worker. Each of the 100 levels awards 12 points, 1,200 in total, and a level is passed at 60% accuracy. Units map to official SAT domains such as Information and Ideas, Standard English Conventions and Algebra. Questions come from questions.js and rw-bank.js, and math-gen.js generates math questions. The practice lab filters by domain and difficulty and offers timed sessions. Guest mode works without an account, and Google sign-in is optional. Stimulus charts are drawn as SVG inside questions.</p>`,
-      mine:`<p>The app is branded KRYLLION.</p>`,
-      results:`<p>The repository includes a validation test for the question bank. It records no learner outcome data.</p>`,
+      mine:``,
+      results:`<p>A validation test checks the question bank. No learner outcome data is published yet.</p>`,
       links:[["Repository","https://github.com/bhavicodey/sat-quest"]]
     } }
 ];
@@ -419,12 +418,12 @@ const PROJECTS = [
 const RESEARCH = [
   { yr:"2027", status:"Upcoming", live:true, title:"Orbital Behavior Analysis for Prioritizing Economically Viable In-Space Servicing Targets in GEO",
     venue:"SpaceOps 2027, Munich, Germany (10–14 May 2027)",
-    body:"Accepted to present at the 19th International Conference on Space Operations, hosted by DLR in Munich. The working title comes from the draft abstract. It applies a behavioral classifier to 362 GEO-region satellites, using 25 years of Space-Track TLE data, to separate satellites that were never disposed of from those that stopped working and to ask whether the stranded ones form a servicing market." },
+    body:"Accepted to present at the 19th International Conference on Space Operations, hosted by DLR in Munich. The title is a working title and may change before publication. It applies a behavioral classifier to 362 GEO-region satellites, using 25 years of Space-Track TLE data, to separate satellites that were never disposed of from those that stopped working and to ask whether the stranded ones form a servicing market." },
   { yr:"2025", status:"Conference paper", live:false,
     title:"Modelling and Evaluating Edge Computing in LEO for Global & Persistent Satellite Applications",
     venue:"SpaceOps 2025", img:"assets/spaceops-2025.jpg",
     authors:"Adithya K, Vishesh V, Bhavishyaa V",
-    body:"Presented at SpaceOps 2025. Authors as shown on the conference slide." }
+    body:"Presented at SpaceOps 2025." }
 ];
 
 const MEDIA = [
@@ -622,7 +621,7 @@ project(id) {
   if (!p) return views.notfound();
   const i = PROJECTS.indexOf(p);
   const cs = p.cs || {};
-  const sections = [["The problem",cs.problem],["Why it matters",cs.why],["Technical approach",cs.approach],["My contributions",cs.mine],["Key results",cs.results]];
+  const sections = [["The problem",cs.problem],["Why it matters",cs.why],["Technical approach",cs.approach],["Credits",cs.mine],["Key results",cs.results]];
   const linkBlock = cs.links ? cs.links.map(([l,u]) => `<p><a href="${u}" target="_blank" rel="noopener">${l}</a></p>`).join("") : "";
   return `
   <section class="phead">
@@ -669,9 +668,6 @@ research() {
   <section class="sec" style="padding-top:clamp(70px,8vw,110px)">
     <div class="wrap">
       ${RESEARCH.map((r,i) => researchRow(r, "0"+(i+1))).join("")}
-      <div class="jrow rv">
-        <span class="idx">03</span>
-      </div>
     </div>
   </section>
   ${footer()}`;
@@ -706,7 +702,7 @@ media() {
       ${well("assets/masason-event.jpg", "Lead photo", "Bhavishyaa Vignesh presenting at a Masason Foundation event", "rv")}
       <h1 class="rv">On <em>record.</em></h1>
       <div class="row" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);margin-top:30px">
-        <p class="rv" style="grid-column:1/7;font-family:var(--serif);font-size:clamp(1.4rem,2vw,1.8rem);line-height:1.2">Talks, press and recognition. Each entry links to its original source.</p>
+        <p class="rv" style="grid-column:1/7;font-family:var(--serif);font-size:clamp(1.4rem,2vw,1.8rem);line-height:1.2">Talks, press and recognition.</p>
       </div>
     </div>
   </section>
@@ -715,11 +711,26 @@ media() {
       <div class="mset">${MEDIA.map((m,i) => mediaCell(m, i)).join("")}</div>
       <div class="media-list">
         ${MEDIA.map((m,i) => `
-        <a href="#/media" aria-disabled="true">
+        <div class="mrow">
           <span class="n">0${i+1}</span>
           <div><div class="t">${esc(m.t)}</div><div class="s">${esc(m.p)}</div></div>
-          <span>→</span>
-        </a>`).join("")}
+        </div>`).join("")}
+      </div>
+    </div>
+  </section>
+  ${footer()}`;
+},
+
+contact() {
+  return `
+  <section class="now-head">
+    <div class="wrap">
+      <p class="crumb rv">06 · Contact</p>
+      <h1 class="rv">Get in <em>touch.</em></h1>
+      <p class="rv" style="margin-top:34px;font-family:var(--serif);font-size:clamp(1.4rem,2vw,1.8rem);max-width:40ch;line-height:1.2">Reach me on LinkedIn, or see my code on GitHub.</p>
+      <div class="rv dl1" style="margin-top:50px;display:flex;gap:36px;flex-wrap:wrap">
+        ${SITE.linkedin ? `<a class="more" href="${esc(SITE.linkedin)}" rel="noopener">LinkedIn →</a>` : ""}
+        ${SITE.github ? `<a class="more" href="${esc(SITE.github)}" rel="noopener">GitHub →</a>` : ""}
       </div>
     </div>
   </section>
@@ -752,12 +763,12 @@ function spread(p, i) {
       <div class="txt">
         <div>
           <p class="kick"><span>0${i+1}</span><span>${esc(p.kindLabel)}</span></p>
-          <a class="name" href="#/work/${p.id}">${esc(p.name)}</a>
+          ${p.cs ? `<a class="name" href="#/work/${p.id}">${esc(p.name)}</a>` : `<span class="name">${esc(p.name)}</span>`}
           <p class="dek">${esc(p.summary)}</p>
         </div>
         <div>
           <p class="techs">${p.tags.map(esc).join("<br>")}</p>
-          <p style="margin-top:26px"><a class="more" href="#/work/${p.id}">Explore →</a></p>
+          ${p.cs ? `<p style="margin-top:26px"><a class="more" href="#/work/${p.id}">Explore →</a></p>` : ""}
         </div>
       </div>
     </div>
@@ -855,7 +866,7 @@ function route() {
   let html, path = null, title = null;
   if (!parts.length) { path = "/"; html = views.home(); }
   else if (parts[0] === "work" && parts[1]) { const p = PROJECTS.find(x => x.id === parts[1]); if (p) { path = "/work"; title = p.name; html = views.project(p.id); } }
-  else if (parts.length === 1 && parts[0] === "contact") { path = "/contact"; html = views.home(); }
+  else if (parts.length === 1 && parts[0] === "contact") { path = "/contact"; html = views.contact(); }
   else if (parts.length === 1 && views[parts[0]]) { path = "/" + parts[0]; html = views[parts[0]](); }
   if (!html) html = views.notfound();
   const isNotFound = html === views.notfound();
@@ -870,8 +881,7 @@ function route() {
     document.querySelectorAll("#menu a").forEach(a => a.dataset.r === path ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
     $("#menu").classList.remove("open");
     $("#burger").setAttribute("aria-expanded","false");
-    if (raw === "/contact") requestAnimationFrame(() => { const f = $("#contact"); if (f) f.scrollIntoView(); });
-    else window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
     main.focus({ preventScroll: true });
     observe();
     tone();
