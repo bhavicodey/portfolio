@@ -393,7 +393,7 @@ const PROJECTS = [
     cs:{
       problem:`<p>Geostationary satellites that reach end of life without being moved to a graveyard orbit keep occupying the belt. GPZ Watch shows them on a 3D globe so they can be found and checked in one place.</p>`,
       why:`<p>ITU-R S.1003.2 is the ITU guidance on protecting the geostationary orbit. It covers moving satellites to graveyard orbits at end of life, and asks that the transfer be done with particular caution to avoid radio interference with active satellites.</p>`,
-      approach:`<p>The app is four static files: index.html, a CesiumJS 1.120 globe loaded from jsDelivr, a data.json file with the classifier output, and a 3D model of Arabsat 6A. The dataset is classifier v5.2, covering 362 satellites with TLEs to 30 December 2025. Each record includes the satellite's region (inside or outside the zone), its maneuver count, a rule-based verdict and a notes field. The page can also load a CSV file, or fetch live GEO data from CelesTrak. Orbital history comes from Space-Track gp_history, provided by the US Space Force's 18th Space Defense Squadron.</p>`,
+      approach:`<p>The research behind the dataset is a draft paper that uses 25 years of Space-Track TLE data for the 362 GEO-region satellites. It detects maneuvers from jumps in semi-major axis (SMA). Loss of East-West control is flagged when the SMA drifts with a slope above 0.05 km per day after the last maneuver. A satellite that shows a regular SMA oscillation is treated as actively station-keeping and excluded from the undisposed population. The paper is still in draft, so its final results are not published here.</p><p>The app is four static files: index.html, a CesiumJS 1.120 globe loaded from jsDelivr, a data.json file with the classifier output, and a 3D model of Arabsat 6A. The dataset is classifier v5.2, covering 362 satellites with TLEs to 30 December 2025. Each record includes the satellite's region (inside or outside the zone), its maneuver count, a rule-based verdict and a notes field. The page can also load a CSV file, or fetch live GEO data from CelesTrak. Orbital history comes from Space-Track gp_history, provided by the US Space Force's 18th Space Defense Squadron.</p>`,
       mine:``,
       results:`<p>The dataset flags records for manual check, such as a satellite launched in 1969 that the classifier places outside the zone. The repository records no accuracy measurement.</p>`,
       links:[["Repository","https://github.com/bhavicodey/gpz-watch"],["ITU-R S.1003.2 (geostationary orbit protection)","https://www.unoosa.org/documents/pdf/spacelaw/sd/R-REC-S1003-2-201012-IPDF-E.pdf"]]
@@ -417,9 +417,9 @@ const PROJECTS = [
 ];
 
 const RESEARCH = [
-  { yr:"2027", status:"Upcoming", live:true, title:"Accepted to present at SpaceOps 2027",
+  { yr:"2027", status:"Upcoming", live:true, title:"Orbital Behavior Analysis for Prioritizing Economically Viable In-Space Servicing Targets in GEO",
     venue:"SpaceOps 2027, Munich, Germany (10–14 May 2027)",
-    body:"Accepted to present at the 19th International Conference on Space Operations, hosted by DLR in Munich." },
+    body:"Accepted to present at the 19th International Conference on Space Operations, hosted by DLR in Munich. The working title comes from the draft abstract. It applies a behavioral classifier to 362 GEO-region satellites, using 25 years of Space-Track TLE data, to separate satellites that were never disposed of from those that stopped working and to ask whether the stranded ones form a servicing market." },
   { yr:"2025", status:"Conference paper", live:false,
     title:"Modelling and Evaluating Edge Computing in LEO for Global & Persistent Satellite Applications",
     venue:"SpaceOps 2025", img:"assets/spaceops-2025.jpg",
